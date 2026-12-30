@@ -44,6 +44,8 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lth_corruption import FILLER_WORDS, build_condition  # noqa: E402
 from route_utils import PromptMaker, load_model, model_dir, pick_device  # noqa: E402
+from cue_2x2 import TASKS as CUE_TASKS, cue_items  # noqa: E402
+from shared_utils.prompt_utils import build_chunk_labeled_prompts  # noqa: E402
 
 torch.set_grad_enabled(False)
 
@@ -64,11 +66,24 @@ FORMATS = ["chat", "plain"]
 NULL_WORDS = [w for w in FILLER_WORDS if w != "rabbit"]   # no animals in the content-free demos
 
 
+def report_row(task, cond, fmt, phr, qi, correct, s, s0, ti, labels) -> dict:
+    """one scored prompt: raw (s) and calibrated (s - s0) top option, hit and rank of the task's option"""
+    row = {"task": task, "condition": cond, "format": fmt, "phrasing": phr, "prompt": qi, "correct": correct}
+    for tag, sc in (("raw", s), ("cal", s - s0)):
+        row[f"top_{tag}"] = labels[int(sc.argmax())]
+        row[f"hit_{tag}"] = float(int(sc.argmax()) == ti)
+        row[f"rank_{tag}"] = int((sc > sc[ti]).sum()) + 1
+    row.update({f"cal_{l}": float(v) for l, v in zip(labels, s - s0)})
+    return row
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model_name", default="meta-llama/Llama-3.2-1B-Instruct")
     ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(TASKS))
-    ap.add_argument("--conditions", nargs="+", default=["clean", "explicit"])
+    ap.add_argument("--conditions", nargs="+", default=["clean", "explicit"],
+                    help="lth_corruption conditions, 'explicit', or the cue_2x2.py cells cue_A+R+ cue_A+R- cue_A-R+ cue_A-R- "
+                         "(next_item, prev_item, present-past, antonym only)")
     ap.add_argument("--formats", nargs="+", default=FORMATS, choices=FORMATS)
     ap.add_argument("--phrasings", nargs="+", default=["task", "common"], choices=list(PHRASINGS))
     ap.add_argument("--n_shot", type=int, default=10)
@@ -136,17 +151,40 @@ def main() -> None:
         pm = PromptMaker(tok, task, args.n_prompts, args.seed, n_shot=args.n_shot, input_len=opt.get("input_len", 1),
                          random_demos=opt.get("random_demos", False))
         ti = labels.index(TASK_LABEL[task])
-        # content-free demos: n_null filler sets per prompt, half the words capitalized; shared by every condition
-        nulls = {}
-        for q in pm.q_idx:
+        # content-free demos: n_null filler sets per query (dataset index), half the words capitalized;
+        # shared by every condition, so a cue_* condition with the same query reuses the same calibration
+        def null_sets(q):
             r = random.Random(f"{args.seed}-{task}-{q}-null")
             sets = []
             for _ in range(args.n_null):
                 ws = [w.capitalize() if r.random() < 0.5 else w for w in r.sample(NULL_WORDS, 2 * pm.n_shot)]
                 sets.append("".join(f" {ws[2 * i]}: {ws[2 * i + 1]};" for i in range(pm.n_shot)))
-            nulls[q] = sets
-        s0_cache = {}
+            return sets
+        s0_cache, cue = {}, None
         for cond in args.conditions:
+            if cond.startswith("cue_"):   # attribute x relation cells (cue_2x2.py): fixed query, demos vary
+                if task not in CUE_TASKS:
+                    continue
+                cue = cue or cue_items(tok, task, args.n_prompts, args.seed, args.n_shot)
+                cell = cond[len("cue_"):]
+                for qi, q in enumerate(cue["queries"]):
+                    items, ans = cue[cell][q]
+                    demo_text = "".join(f" {it['input']}: {it['output']};" for it in items[:-1])
+                    ids = torch.tensor([build_chunk_labeled_prompts(items, tok, args.n_shot, [args.n_shot])[0]["input_ids"]], device=dev)
+                    ans_id = tok(" " + ans, add_special_tokens=False)["input_ids"][0]
+                    correct = float(model(ids).logits[0, -1].argmax().item() == ans_id)
+                    for fmt in args.formats:
+                        for phr in args.phrasings:
+                            key = (q, fmt, phr)
+                            if key not in s0_cache:
+                                s0_cache[key] = score([build(n, fmt, phr) for n in null_sets(q)]).mean(0)
+                            s = score([build(demo_text, fmt, phr)])[0]
+                            rows.append(report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels))
+                    if qi < args.n_examples:
+                        examples.append({"task": task, "condition": cond, "demos": demo_text[:240],
+                                         "answer": greedy(build(demo_text, "chat", "task")[:-len(PHRASINGS['task'][1])])})
+                print(f"{task} {cond} done ({time.time() - t0:.0f}s)", flush=True)
+                continue
             base = "clean" if cond == "explicit" else cond
             prompts, answers = pm.make(base)   # same rng as build_condition below -> same items
             crng = random.Random(f"{args.seed}-{base}")
@@ -160,17 +198,9 @@ def main() -> None:
                     for phr in args.phrasings:
                         key = (q, fmt, phr)
                         if key not in s0_cache:
-                            s0_cache[key] = score([build(n, fmt, phr) for n in nulls[q]]).mean(0)
-                        s0 = s0_cache[key]
+                            s0_cache[key] = score([build(n, fmt, phr) for n in null_sets(q)]).mean(0)
                         s = score([build(demo_text, fmt, phr, preface)])[0]
-                        row = {"task": task, "condition": cond, "format": fmt, "phrasing": phr, "prompt": qi,
-                               "correct": correct}
-                        for tag, sc in (("raw", s), ("cal", s - s0)):
-                            row[f"top_{tag}"] = labels[int(sc.argmax())]
-                            row[f"hit_{tag}"] = float(int(sc.argmax()) == ti)
-                            row[f"rank_{tag}"] = int((sc > sc[ti]).sum()) + 1
-                        row.update({f"cal_{l}": float(v) for l, v in zip(labels, s - s0)})
-                        rows.append(row)
+                        rows.append(report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels))
                 if qi < args.n_examples:
                     examples.append({"task": task, "condition": cond, "demos": (preface + demo_text)[:240],
                                      "answer": greedy(build(demo_text, "chat", "task", preface)[:-len(PHRASINGS['task'][1])])})
