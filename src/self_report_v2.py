@@ -66,43 +66,11 @@ FORMATS = ["chat", "plain"]
 NULL_WORDS = [w for w in FILLER_WORDS if w != "rabbit"]   # no animals in the content-free demos
 
 
-def report_row(task, cond, fmt, phr, qi, correct, s, s0, ti, labels) -> dict:
-    """one scored prompt: raw (s) and calibrated (s - s0) top option, hit and rank of the task's option"""
-    row = {"task": task, "condition": cond, "format": fmt, "phrasing": phr, "prompt": qi, "correct": correct}
-    for tag, sc in (("raw", s), ("cal", s - s0)):
-        row[f"top_{tag}"] = labels[int(sc.argmax())]
-        row[f"hit_{tag}"] = float(int(sc.argmax()) == ti)
-        row[f"rank_{tag}"] = int((sc > sc[ti]).sum()) + 1
-    row.update({f"cal_{l}": float(v) for l, v in zip(labels, s - s0)})
-    return row
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model_name", default="meta-llama/Llama-3.2-1B-Instruct")
-    ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(TASKS))
-    ap.add_argument("--conditions", nargs="+", default=["clean", "explicit"],
-                    help="lth_corruption conditions, 'explicit', or the cue_2x2.py cells cue_A+R+ cue_A+R- cue_A-R+ cue_A-R- "
-                         "(next_item, prev_item, present-past, antonym only)")
-    ap.add_argument("--formats", nargs="+", default=FORMATS, choices=FORMATS)
-    ap.add_argument("--phrasings", nargs="+", default=["task", "common"], choices=list(PHRASINGS))
-    ap.add_argument("--n_shot", type=int, default=10)
-    ap.add_argument("--n_prompts", type=int, default=50)
-    ap.add_argument("--n_null", type=int, default=3, help="content-free filler sets averaged for calibration")
-    ap.add_argument("--n_examples", type=int, default=2, help="greedy free-text answers per (task, condition)")
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--vocab", default=VOCAB_FILE, help="JSON {'options': {option: [forms]}}")
-    ap.add_argument("--tag", default=None)
-    ap.add_argument("--device", default="auto")
-    ap.add_argument("--save_root", default="output")
-    args = ap.parse_args()
-
-    tok, model = load_model(args.model_name, pick_device(args.device))
+def make_reporter(tok, model, vocab: str = VOCAB_FILE):
+    """The v2 self-report scorer for a loaded model: (labels, build(demo_text, fmt, phr, preface) -> prompt text,
+    score(prefixes) -> [n, n_labels] option scores, greedy(text) -> free text). Shared with report_ablation.py."""
     dev = next(model.parameters()).device
-    save_dir = os.path.join(model_dir(args.save_root, args.model_name), "across_tasks",
-                            "self_report_v2" + (f"_{args.tag}" if args.tag else ""))
-    os.makedirs(save_dir, exist_ok=True)
-    LABELS = json.load(open(args.vocab, encoding="utf-8"))["options"]   # option -> its answer forms
+    LABELS = json.load(open(vocab, encoding="utf-8"))["options"]   # option -> its answer forms
     labels = list(LABELS)
     assert set(TASK_LABEL.values()) <= set(labels), "every task needs an option"
     sizes = {len(v) for v in LABELS.values()}
@@ -144,6 +112,47 @@ def main() -> None:
         g = model.generate(ids, max_new_tokens=n, do_sample=False, pad_token_id=tok.eos_token_id)
         return tok.decode(g[0, ids.shape[1]:], skip_special_tokens=True)
 
+    return labels, build, score, greedy
+
+
+def report_row(task, cond, fmt, phr, qi, correct, s, s0, ti, labels) -> dict:
+    """one scored prompt: raw (s) and calibrated (s - s0) top option, hit and rank of the task's option"""
+    row = {"task": task, "condition": cond, "format": fmt, "phrasing": phr, "prompt": qi, "correct": correct}
+    for tag, sc in (("raw", s), ("cal", s - s0)):
+        row[f"top_{tag}"] = labels[int(sc.argmax())]
+        row[f"hit_{tag}"] = float(int(sc.argmax()) == ti)
+        row[f"rank_{tag}"] = int((sc > sc[ti]).sum()) + 1
+    row.update({f"cal_{l}": float(v) for l, v in zip(labels, s - s0)})
+    return row
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model_name", default="meta-llama/Llama-3.2-1B-Instruct")
+    ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(TASKS))
+    ap.add_argument("--conditions", nargs="+", default=["clean", "explicit"],
+                    help="lth_corruption conditions, 'explicit', or the cue_2x2.py cells cue_A+R+ cue_A+R- cue_A-R+ cue_A-R- "
+                         "(next_item, prev_item, present-past, antonym only)")
+    ap.add_argument("--formats", nargs="+", default=FORMATS, choices=FORMATS)
+    ap.add_argument("--phrasings", nargs="+", default=["task", "common"], choices=list(PHRASINGS))
+    ap.add_argument("--n_shot", type=int, default=10)
+    ap.add_argument("--n_prompts", type=int, default=50)
+    ap.add_argument("--n_null", type=int, default=3, help="content-free filler sets averaged for calibration")
+    ap.add_argument("--n_examples", type=int, default=2, help="greedy free-text answers per (task, condition)")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--vocab", default=VOCAB_FILE, help="JSON {'options': {option: [forms]}}")
+    ap.add_argument("--tag", default=None)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--save_root", default="output")
+    args = ap.parse_args()
+
+    tok, model = load_model(args.model_name, pick_device(args.device))
+    dev = next(model.parameters()).device
+    save_dir = os.path.join(model_dir(args.save_root, args.model_name), "across_tasks",
+                            "self_report_v2" + (f"_{args.tag}" if args.tag else ""))
+    os.makedirs(save_dir, exist_ok=True)
+    labels, build, score, greedy = make_reporter(tok, model, args.vocab)
+    LABELS = json.load(open(args.vocab, encoding="utf-8"))["options"]
     rows, examples = [], []
     t0 = time.time()
     for task in args.tasks:
@@ -179,7 +188,7 @@ def main() -> None:
                             if key not in s0_cache:
                                 s0_cache[key] = score([build(n, fmt, phr) for n in null_sets(q)]).mean(0)
                             s = score([build(demo_text, fmt, phr)])[0]
-                            rows.append(report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels))
+                            rows.append({**report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels), "query": q})
                     if qi < args.n_examples:
                         examples.append({"task": task, "condition": cond, "demos": demo_text[:240],
                                          "answer": greedy(build(demo_text, "chat", "task")[:-len(PHRASINGS['task'][1])])})
@@ -200,7 +209,7 @@ def main() -> None:
                         if key not in s0_cache:
                             s0_cache[key] = score([build(n, fmt, phr) for n in null_sets(q)]).mean(0)
                         s = score([build(demo_text, fmt, phr, preface)])[0]
-                        rows.append(report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels))
+                        rows.append({**report_row(task, cond, fmt, phr, qi, correct, s, s0_cache[key], ti, labels), "query": q})
                 if qi < args.n_examples:
                     examples.append({"task": task, "condition": cond, "demos": (preface + demo_text)[:240],
                                      "answer": greedy(build(demo_text, "chat", "task", preface)[:-len(PHRASINGS['task'][1])])})

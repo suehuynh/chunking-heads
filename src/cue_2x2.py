@@ -16,7 +16,8 @@ token length. Sub-domains (an item's sub-domain is decided by its input):
 
 Measured per prompt and cell:
     naming      each LTH's top-k decoded tokens contain a task term (as in lth_corruption.py), for the task's LTH
-                and their kinds from the N-shot classification (classify_lth.py)
+                and their kinds from the N-shot classification (classify_lth.py), plus --n_control random heads per
+                LTH layer that are no task's LTH (kind "control"), read the same way
     accuracy    the model's top token is the query's answer
     errors      wrong answers that stay in the query's sub-domain, and wrong answers copied from a demo output
 The self-report on the same cells: python src/self_report_v2.py --conditions cue_A+R+ cue_A+R- cue_A-R+ cue_A-R-
@@ -178,6 +179,7 @@ def main() -> None:
     ap.add_argument("--k", type=int, default=10, help="top-k decoded tokens, as in LTH identification")
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--n_boot", type=int, default=2000)
+    ap.add_argument("--n_control", type=int, default=3, help="random non-LTH heads per task-head layer, kind 'control'")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--save_root", default="output")
     args = ap.parse_args()
@@ -194,6 +196,15 @@ def main() -> None:
         k_task = kinds[kinds.task == task]
         heads = [tuple(int(x) for x in h[1:].split("H")) for h in k_task["head"]]
         kind_of = dict(zip(k_task["head"], k_task["kind"]))
+        all_lth = set(kinds["head"])
+        # matched controls: n_control random non-LTH heads in each task head's layer (a null for the report link)
+        crng, n_heads = random.Random(f"{args.seed}-{task}-control"), model.config.num_attention_heads
+        for l in sorted({l for l, _ in heads}):
+            pool = [(l, h) for h in range(n_heads) if f"L{l}H{h}" not in all_lth]   # no task head of any task
+            for c in crng.sample(pool, min(args.n_control, len(pool))):
+                if f"L{c[0]}H{c[1]}" not in kind_of:
+                    heads.append(c)
+                    kind_of[f"L{c[0]}H{c[1]}"] = "control"
         target_ids = term_ids(model, terms[task])
         cells = cue_items(tok, task, args.n_prompts, args.seed, args.n_shot)
         info[task] = {"heads": kind_of, "n_items": cells["n_items"], "n_eligible_queries": cells["n_eligible"],
