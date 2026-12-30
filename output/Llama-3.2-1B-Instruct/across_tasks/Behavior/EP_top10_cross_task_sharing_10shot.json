@@ -1,0 +1,426 @@
+{
+  "shuffle_input": {
+    "L7H28": {
+      "n_tasks_shared": 5,
+      "shared_in": [
+        "antonym",
+        "country-capital",
+        "present-past",
+        "prev_item",
+        "synonym"
+      ]
+    },
+    "L7H5": {
+      "n_tasks_shared": 3,
+      "shared_in": [
+        "antonym",
+        "country-capital",
+        "synonym"
+      ]
+    },
+    "L8MLP": {
+      "n_tasks_shared": 3,
+      "shared_in": [
+        "country-capital",
+        "prev_item",
+        "synonym"
+      ]
+    },
+    "L2H29": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "present-past"
+      ]
+    },
+    "L5MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "next_item"
+      ]
+    },
+    "L6MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L7H30": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "synonym"
+      ]
+    },
+    "L7H9": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "synonym"
+      ]
+    },
+    "L7MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L8H29": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "country-capital"
+      ]
+    },
+    "L9H16": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L10MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L1MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L2MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L3MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "present-past"
+      ]
+    },
+    "L4MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L5H8": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "present-past"
+      ]
+    },
+    "L6H14": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L7H20": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "next_item"
+      ]
+    },
+    "L7H6": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L7H8": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "synonym"
+      ]
+    },
+    "L8H23": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L8H31": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L8H4": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L9H15": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9H24": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9H25": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9H8": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "prev_item"
+      ]
+    },
+    "L10H15": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "prev_item"
+      ]
+    },
+    "L10H18": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L10H21": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L11MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    }
+  },
+  "shuffle_output": {
+    "L7H28": {
+      "n_tasks_shared": 4,
+      "shared_in": [
+        "antonym",
+        "country-capital",
+        "present-past",
+        "synonym"
+      ]
+    },
+    "L7H5": {
+      "n_tasks_shared": 4,
+      "shared_in": [
+        "antonym",
+        "country-capital",
+        "next_item",
+        "synonym"
+      ]
+    },
+    "L8MLP": {
+      "n_tasks_shared": 3,
+      "shared_in": [
+        "country-capital",
+        "prev_item",
+        "synonym"
+      ]
+    },
+    "L7H8": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "synonym"
+      ]
+    },
+    "L7H9": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "synonym"
+      ]
+    },
+    "L7MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L8H29": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "antonym",
+        "country-capital"
+      ]
+    },
+    "L10MLP": {
+      "n_tasks_shared": 2,
+      "shared_in": [
+        "country-capital",
+        "prev_item"
+      ]
+    },
+    "L1H26": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L2H29": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "present-past"
+      ]
+    },
+    "L3H19": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L3H30": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L3MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "present-past"
+      ]
+    },
+    "L4MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L5MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L6H14": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L7H2": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "synonym"
+      ]
+    },
+    "L7H22": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L7H30": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "synonym"
+      ]
+    },
+    "L8H23": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L8H31": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "antonym"
+      ]
+    },
+    "L9H16": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9H25": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9H8": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L9MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "prev_item"
+      ]
+    },
+    "L10H16": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L10H20": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L10H21": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L10H25": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "prev_item"
+      ]
+    },
+    "L10H26": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "prev_item"
+      ]
+    },
+    "L11MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    },
+    "L12MLP": {
+      "n_tasks_shared": 1,
+      "shared_in": [
+        "country-capital"
+      ]
+    }
+  }
+}

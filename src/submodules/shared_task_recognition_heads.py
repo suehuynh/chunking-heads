@@ -128,11 +128,13 @@ def main() -> None:
     parser.add_argument("--top_n", type=int, default=20, help="senders per task to print and plot")
     parser.add_argument("--min_lth", type=int, default=2,
         help="a sender is shared within a task when it is in the top-k of at least this many LTH")
+    parser.add_argument("--out_tag", type=str, default="",
+        help="suffix for every output file, e.g. _10shot, so runs on other shot counts don't overwrite these")
     args = parser.parse_args()
 
     behavior_dir = os.path.join(args.save_root, args.model_name.split("/")[-1], "across_tasks", "Behavior")
     json_path = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_edges_per_receiver.json")
-    out_prefix = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_sender_frequency")
+    out_prefix = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_sender_frequency{args.out_tag}")
 
     df = sender_frequency(load_top_edges(json_path, args.runs, args.tasks), args.runs)
     list_cols = ["important_to"] + [f"important_to_{r}" for r in args.runs]
@@ -149,12 +151,12 @@ def main() -> None:
         print(g[cols].head(args.top_n).to_string(index=False))
 
     shared = shared_candidates(df, args.top_n)
-    shared_path = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_shared_sender_candidates.csv")
+    shared_path = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_shared_sender_candidates{args.out_tag}.csv")
     shared.to_csv(shared_path)
     print(f"\nsenders in the top {args.top_n} of >= 2 tasks (count per task):")
     print(shared.to_string())
 
-    html_path = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_sender_counts.html")
+    html_path = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_sender_counts{args.out_tag}.html")
     fig = plot_stacked_counts(
         df, label_col="sender", stack_cols=[f"count_{r}" for r in args.runs], facet_col="task",
         top_n=args.top_n, stack_names=[r.split("_seed")[0] for r in args.runs],
@@ -166,7 +168,7 @@ def main() -> None:
     # cross-task sharing, per corruption
     sharing = cross_task_sharing(df, args.runs, args.min_lth)
     tasks = sorted(df["task"].unique())
-    sharing_prefix = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_cross_task_sharing")
+    sharing_prefix = os.path.join(behavior_dir, f"{args.prompt_type}_top{args.top_k}_cross_task_sharing{args.out_tag}")
     sharing.assign(shared_in=sharing["shared_in"].str.join(" ")).to_csv(sharing_prefix + ".csv", index=False)
     with open(sharing_prefix + ".json", "w") as f:
         json.dump({c: g.set_index("sender")[["n_tasks_shared", "shared_in"]].to_dict(orient="index")

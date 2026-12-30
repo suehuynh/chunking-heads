@@ -1102,5 +1102,657 @@
       "L7H28",
       "L8MLP"
     ]
+  },
+  "country-capital shuffle_input_seed42_allpos_10shot": {
+    "L4H6": [
+      "L3H30",
+      "L2MLP",
+      "L3H22",
+      "L2H29",
+      "L1MLP",
+      "L3MLP",
+      "L2H27",
+      "L1H22",
+      "L0H11",
+      "L3H15"
+    ],
+    "L5H11": [
+      "L4H16",
+      "L2MLP",
+      "L1MLP",
+      "L4H11",
+      "L1H20",
+      "L2H19",
+      "L4H22",
+      "L2H29",
+      "L2H7",
+      "L1H11"
+    ],
+    "L9H4": [
+      "L6H17",
+      "L6MLP",
+      "L7H24",
+      "L5MLP",
+      "L8H29",
+      "L7H5",
+      "L4MLP",
+      "L7H6",
+      "L5H4",
+      "L7H20"
+    ],
+    "L11H17": [
+      "L7H28",
+      "L6MLP",
+      "L7MLP",
+      "L9H25",
+      "L10MLP",
+      "L10H17",
+      "L7H30",
+      "L8H28",
+      "L9H24",
+      "L5MLP"
+    ],
+    "L11H22": [
+      "L10MLP",
+      "L4MLP",
+      "L7H5",
+      "L10H18",
+      "L10H16",
+      "L9H27",
+      "L8H29",
+      "L7H6",
+      "L7H28",
+      "L9H25"
+    ],
+    "L12H27": [
+      "L10MLP",
+      "L7MLP",
+      "L5MLP",
+      "L9H22",
+      "L7H29",
+      "L9H18",
+      "L8H9",
+      "L9H15",
+      "L7H11",
+      "L10H24"
+    ],
+    "L13H8": [
+      "L8MLP",
+      "L9H8",
+      "L9H25",
+      "L7MLP",
+      "L9H24",
+      "L10H18",
+      "L9H4",
+      "L9H16",
+      "L11MLP",
+      "L10H21"
+    ],
+    "L13H11": [
+      "L10MLP",
+      "L12MLP",
+      "L11MLP",
+      "L10H20",
+      "L9H8",
+      "L10H21",
+      "L7MLP",
+      "L9H16",
+      "L7H5",
+      "L8MLP"
+    ],
+    "L13H30": [
+      "L10MLP",
+      "L9MLP",
+      "L7MLP",
+      "L4MLP",
+      "L8MLP",
+      "L9H16",
+      "L8H1",
+      "L9H15",
+      "L7H22",
+      "L8H29"
+    ]
+  },
+  "antonym shuffle_input_seed42_allpos_10shot": {
+    "L8H31": [
+      "L6H14",
+      "L5MLP",
+      "L6MLP",
+      "L7H28",
+      "L5H6",
+      "L7H30",
+      "L4MLP",
+      "L2H29",
+      "L2MLP",
+      "L5H22"
+    ],
+    "L9H20": [
+      "L7H28",
+      "L8H31",
+      "L7H8",
+      "L7H9",
+      "L7H5",
+      "L8H12",
+      "L8H24",
+      "L8H4",
+      "L6H14",
+      "L8H29"
+    ],
+    "L9H21": [
+      "L7H28",
+      "L8H23",
+      "L7H5",
+      "L8H31",
+      "L6H14",
+      "L7H9",
+      "L8H29",
+      "L7H6",
+      "L7H30",
+      "L8H4"
+    ],
+    "L10H16": [
+      "L7H28",
+      "L7H5",
+      "L9H8",
+      "L9H7",
+      "L9MLP",
+      "L9H20",
+      "L9H21",
+      "L8MLP",
+      "L7H9",
+      "L8H23"
+    ]
+  },
+  "synonym shuffle_input_seed42_allpos_10shot": {
+    "L9H15": [
+      "L8MLP",
+      "L7H28",
+      "L7H9",
+      "L5H4",
+      "L7H8",
+      "L6H4",
+      "L7H30",
+      "L7H5",
+      "L6H1",
+      "L3MLP"
+    ],
+    "L9H20": [
+      "L7H28",
+      "L7H9",
+      "L7H6",
+      "L7H5",
+      "L7H30",
+      "L8H8",
+      "L8H10",
+      "L7H8",
+      "L8H29",
+      "L7H23"
+    ],
+    "L12H9": [
+      "L9MLP",
+      "L10MLP",
+      "L11MLP",
+      "L11H1",
+      "L9H10",
+      "L9H13",
+      "L9H27",
+      "L8MLP",
+      "L7H28",
+      "L7H2"
+    ]
+  },
+  "next_item shuffle_input_seed42_allpos_10shot": {
+    "L9H21": [
+      "L7MLP",
+      "L5MLP",
+      "L7H20",
+      "L8MLP",
+      "L7H21",
+      "L2H27",
+      "L2MLP",
+      "L7H27",
+      "L7H9",
+      "L8H9"
+    ],
+    "L12H3": [
+      "L11MLP",
+      "L9MLP",
+      "L9H8",
+      "L10H12",
+      "L5MLP",
+      "L4MLP",
+      "L9H12",
+      "L7H6",
+      "L8H31",
+      "L7H20"
+    ]
+  },
+  "present-past shuffle_input_seed42_allpos_10shot": {
+    "L6H24": [
+      "L2H29",
+      "L5H7",
+      "L3H30",
+      "L3H18",
+      "L5H26",
+      "L5H22",
+      "L5H31",
+      "L3H11",
+      "L4H2",
+      "L4H31"
+    ],
+    "L9H15": [
+      "L8MLP",
+      "L7MLP",
+      "L3MLP",
+      "L6MLP",
+      "L7H28",
+      "L5MLP",
+      "L7H8",
+      "L7H13",
+      "L5H8",
+      "L7H9"
+    ],
+    "L10H20": [
+      "L9MLP",
+      "L5H8",
+      "L2H27",
+      "L3MLP",
+      "L8H17",
+      "L2H29",
+      "L7H28",
+      "L7H6",
+      "L9H26",
+      "L6H6"
+    ]
+  },
+  "capitalize shuffle_input_seed42_allpos_10shot": {
+    "L2H8": [
+      "L1MLP",
+      "L1H28",
+      "L0MLP",
+      "L1H24",
+      "L1H16",
+      "L1H18",
+      "L1H11",
+      "L1H10",
+      "L1H30",
+      "L1H25"
+    ]
+  },
+  "prev_item shuffle_input_seed42_allpos_10shot": {
+    "L4H30": [
+      "L3MLP",
+      "L2MLP",
+      "L2H15",
+      "L3H18",
+      "L1MLP",
+      "L3H28",
+      "L3H17",
+      "L1H23",
+      "L3H30",
+      "L1H21"
+    ],
+    "L11H29": [
+      "L9MLP",
+      "L8MLP",
+      "L10MLP",
+      "L7MLP",
+      "L9H27",
+      "L9H9",
+      "L10H21",
+      "L8H4",
+      "L8H31",
+      "L5H23"
+    ],
+    "L13H0": [
+      "L8MLP",
+      "L10MLP",
+      "L9MLP",
+      "L7MLP",
+      "L4MLP",
+      "L10H15",
+      "L6MLP",
+      "L9H16",
+      "L7H28",
+      "L10H18"
+    ],
+    "L13H1": [
+      "L10MLP",
+      "L8MLP",
+      "L7MLP",
+      "L10H15",
+      "L9MLP",
+      "L7H28",
+      "L10H26",
+      "L9H25",
+      "L6MLP",
+      "L9H16"
+    ]
+  },
+  "antonym shuffle_output_seed42_allpos_10shot": {
+    "L8H31": [
+      "L5MLP",
+      "L6MLP",
+      "L6H14",
+      "L7H28",
+      "L5H6",
+      "L7H30",
+      "L7MLP",
+      "L2MLP",
+      "L7H4",
+      "L7H5"
+    ],
+    "L9H20": [
+      "L7H28",
+      "L8H31",
+      "L7H8",
+      "L7H9",
+      "L7H5",
+      "L8H12",
+      "L8H24",
+      "L8H5",
+      "L8H29",
+      "L6H14"
+    ],
+    "L9H21": [
+      "L7H28",
+      "L8H23",
+      "L8H31",
+      "L7H5",
+      "L7H9",
+      "L6H14",
+      "L8H29",
+      "L5MLP",
+      "L7H6",
+      "L7H8"
+    ],
+    "L10H16": [
+      "L7H28",
+      "L9H8",
+      "L7H5",
+      "L9H7",
+      "L9MLP",
+      "L9H20",
+      "L9H21",
+      "L8MLP",
+      "L7H9",
+      "L8H23"
+    ]
+  },
+  "capitalize shuffle_output_seed42_allpos_10shot": {
+    "L2H8": [
+      "L0MLP",
+      "L1H24",
+      "L1H18",
+      "L1H16",
+      "L1H28",
+      "L1H30",
+      "L0H2",
+      "L1H20",
+      "L1H19",
+      "L0H23"
+    ]
+  },
+  "country-capital shuffle_output_seed42_allpos_10shot": {
+    "L4H6": [
+      "L3H30",
+      "L1MLP",
+      "L0MLP",
+      "L2MLP",
+      "L3H15",
+      "L2H29",
+      "L3H22",
+      "L1H26",
+      "L3H13",
+      "L3H19"
+    ],
+    "L5H11": [
+      "L1H20",
+      "L4H11",
+      "L1H31",
+      "L3H19",
+      "L4H29",
+      "L3H6",
+      "L1H26",
+      "L4H22",
+      "L4H23",
+      "L3H30"
+    ],
+    "L9H4": [
+      "L6H17",
+      "L6MLP",
+      "L7H24",
+      "L4MLP",
+      "L8H13",
+      "L7H26",
+      "L7H5",
+      "L8H12",
+      "L8H29",
+      "L8H31"
+    ],
+    "L11H17": [
+      "L7H28",
+      "L9H25",
+      "L7H30",
+      "L7H22",
+      "L9H6",
+      "L10H20",
+      "L8H28",
+      "L10H21",
+      "L9H24",
+      "L10H9"
+    ],
+    "L11H22": [
+      "L10MLP",
+      "L7H5",
+      "L7H6",
+      "L4MLP",
+      "L9H25",
+      "L8H29",
+      "L8MLP",
+      "L10H16",
+      "L9H5",
+      "L7H28"
+    ],
+    "L12H27": [
+      "L10MLP",
+      "L5MLP",
+      "L11H10",
+      "L10H15",
+      "L9H22",
+      "L11MLP",
+      "L10H16",
+      "L9H29",
+      "L7H11",
+      "L7MLP"
+    ],
+    "L13H8": [
+      "L8MLP",
+      "L12MLP",
+      "L9H8",
+      "L12H3",
+      "L7MLP",
+      "L10MLP",
+      "L10H21",
+      "L9H16",
+      "L11MLP",
+      "L9H4"
+    ],
+    "L13H11": [
+      "L10MLP",
+      "L12MLP",
+      "L11MLP",
+      "L10H20",
+      "L7H5",
+      "L9H8",
+      "L9H16",
+      "L10H21",
+      "L8MLP",
+      "L7MLP"
+    ],
+    "L13H30": [
+      "L9MLP",
+      "L4MLP",
+      "L8MLP",
+      "L7MLP",
+      "L9H16",
+      "L7H22",
+      "L9H1",
+      "L9H15",
+      "L11H3",
+      "L7H28"
+    ]
+  },
+  "next_item shuffle_output_seed42_allpos_10shot": {
+    "L9H21": [
+      "L8MLP",
+      "L7H5",
+      "L0MLP",
+      "L6H3",
+      "L5MLP",
+      "L1MLP",
+      "L5H22",
+      "L4H8",
+      "L7H29",
+      "L6H7"
+    ],
+    "L12H3": [
+      "L11MLP",
+      "L10MLP",
+      "L9H8",
+      "L7H5",
+      "L10H21",
+      "L11H23",
+      "L7H28",
+      "L11H20",
+      "L10H20",
+      "L10H23"
+    ]
+  },
+  "present-past shuffle_output_seed42_allpos_10shot": {
+    "L6H24": [
+      "L2H29",
+      "L4H5",
+      "L4H26",
+      "L5H7",
+      "L5H26",
+      "L5H0",
+      "L3H30",
+      "L4H11",
+      "L5H22",
+      "L3H18"
+    ],
+    "L9H15": [
+      "L8MLP",
+      "L7MLP",
+      "L6MLP",
+      "L7H28",
+      "L7H13",
+      "L7H9",
+      "L6H6",
+      "L3MLP",
+      "L7H8",
+      "L8H9"
+    ],
+    "L10H20": [
+      "L9MLP",
+      "L3MLP",
+      "L8H17",
+      "L5H8",
+      "L2H27",
+      "L7H28",
+      "L7H6",
+      "L2H29",
+      "L7H30",
+      "L7H5"
+    ]
+  },
+  "prev_item shuffle_output_seed42_allpos_10shot": {
+    "L4H30": [
+      "L2MLP",
+      "L3H27",
+      "L3H18",
+      "L2H24",
+      "L2H19",
+      "L2H6",
+      "L3H17",
+      "L3H9",
+      "L2H25",
+      "L2H12"
+    ],
+    "L11H29": [
+      "L7H28",
+      "L9H9",
+      "L8MLP",
+      "L8H4",
+      "L10H15",
+      "L5H23",
+      "L8H29",
+      "L9H6",
+      "L8H6",
+      "L5H7"
+    ],
+    "L13H0": [
+      "L9MLP",
+      "L8MLP",
+      "L7MLP",
+      "L10MLP",
+      "L9H8",
+      "L10H25",
+      "L10H21",
+      "L10H20",
+      "L10H26",
+      "L11H10"
+    ],
+    "L13H1": [
+      "L10MLP",
+      "L7MLP",
+      "L8MLP",
+      "L9MLP",
+      "L0MLP",
+      "L9H16",
+      "L10H25",
+      "L4MLP",
+      "L6MLP",
+      "L10H26"
+    ]
+  },
+  "synonym shuffle_output_seed42_allpos_10shot": {
+    "L9H15": [
+      "L8MLP",
+      "L7H28",
+      "L7H9",
+      "L7H8",
+      "L5H4",
+      "L6H4",
+      "L3MLP",
+      "L7H5",
+      "L7H30",
+      "L6H1"
+    ],
+    "L9H20": [
+      "L7H28",
+      "L7H9",
+      "L7H6",
+      "L7H5",
+      "L7H30",
+      "L7H8",
+      "L8H8",
+      "L8H10",
+      "L7H2",
+      "L8H29"
+    ],
+    "L12H9": [
+      "L9MLP",
+      "L10MLP",
+      "L11MLP",
+      "L9H10",
+      "L9H13",
+      "L11H1",
+      "L9H27",
+      "L8MLP",
+      "L7H2",
+      "L7H28"
+    ]
   }
 }

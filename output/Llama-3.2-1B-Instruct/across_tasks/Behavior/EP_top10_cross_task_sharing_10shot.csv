@@ -1,0 +1,66 @@
+corruption,sender,sender_layer,antonym,capitalize,country-capital,next_item,present-past,prev_item,synonym,n_tasks_shared,shared_in
+shuffle_input,L7H28,7,1,0,1,0,1,1,1,5,antonym country-capital present-past prev_item synonym
+shuffle_input,L7H5,7,1,0,1,0,0,0,1,3,antonym country-capital synonym
+shuffle_input,L8MLP,8,0,0,1,0,0,1,1,3,country-capital prev_item synonym
+shuffle_input,L2H29,2,0,0,1,0,1,0,0,2,country-capital present-past
+shuffle_input,L5MLP,5,0,0,1,1,0,0,0,2,country-capital next_item
+shuffle_input,L6MLP,6,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_input,L7H30,7,1,0,0,0,0,0,1,2,antonym synonym
+shuffle_input,L7H9,7,1,0,0,0,0,0,1,2,antonym synonym
+shuffle_input,L7MLP,7,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_input,L8H29,8,1,0,1,0,0,0,0,2,antonym country-capital
+shuffle_input,L9H16,9,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_input,L10MLP,10,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_input,L1MLP,1,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L2MLP,2,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L3MLP,3,0,0,0,0,1,0,0,1,present-past
+shuffle_input,L4MLP,4,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L5H8,5,0,0,0,0,1,0,0,1,present-past
+shuffle_input,L6H14,6,1,0,0,0,0,0,0,1,antonym
+shuffle_input,L7H20,7,0,0,0,1,0,0,0,1,next_item
+shuffle_input,L7H6,7,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L7H8,7,0,0,0,0,0,0,1,1,synonym
+shuffle_input,L8H23,8,1,0,0,0,0,0,0,1,antonym
+shuffle_input,L8H31,8,1,0,0,0,0,0,0,1,antonym
+shuffle_input,L8H4,8,1,0,0,0,0,0,0,1,antonym
+shuffle_input,L9H15,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L9H24,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L9H25,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L9H8,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L9MLP,9,0,0,0,0,0,1,0,1,prev_item
+shuffle_input,L10H15,10,0,0,0,0,0,1,0,1,prev_item
+shuffle_input,L10H18,10,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L10H21,10,0,0,1,0,0,0,0,1,country-capital
+shuffle_input,L11MLP,11,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L7H28,7,1,0,1,0,1,0,1,4,antonym country-capital present-past synonym
+shuffle_output,L7H5,7,1,0,1,1,0,0,1,4,antonym country-capital next_item synonym
+shuffle_output,L8MLP,8,0,0,1,0,0,1,1,3,country-capital prev_item synonym
+shuffle_output,L7H8,7,1,0,0,0,0,0,1,2,antonym synonym
+shuffle_output,L7H9,7,1,0,0,0,0,0,1,2,antonym synonym
+shuffle_output,L7MLP,7,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_output,L8H29,8,1,0,1,0,0,0,0,2,antonym country-capital
+shuffle_output,L10MLP,10,0,0,1,0,0,1,0,2,country-capital prev_item
+shuffle_output,L1H26,1,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L2H29,2,0,0,0,0,1,0,0,1,present-past
+shuffle_output,L3H19,3,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L3H30,3,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L3MLP,3,0,0,0,0,1,0,0,1,present-past
+shuffle_output,L4MLP,4,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L5MLP,5,1,0,0,0,0,0,0,1,antonym
+shuffle_output,L6H14,6,1,0,0,0,0,0,0,1,antonym
+shuffle_output,L7H2,7,0,0,0,0,0,0,1,1,synonym
+shuffle_output,L7H22,7,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L7H30,7,0,0,0,0,0,0,1,1,synonym
+shuffle_output,L8H23,8,1,0,0,0,0,0,0,1,antonym
+shuffle_output,L8H31,8,1,0,0,0,0,0,0,1,antonym
+shuffle_output,L9H16,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L9H25,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L9H8,9,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L9MLP,9,0,0,0,0,0,1,0,1,prev_item
+shuffle_output,L10H16,10,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L10H20,10,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L10H21,10,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L10H25,10,0,0,0,0,0,1,0,1,prev_item
+shuffle_output,L10H26,10,0,0,0,0,0,1,0,1,prev_item
+shuffle_output,L11MLP,11,0,0,1,0,0,0,0,1,country-capital
+shuffle_output,L12MLP,12,0,0,1,0,0,0,0,1,country-capital
