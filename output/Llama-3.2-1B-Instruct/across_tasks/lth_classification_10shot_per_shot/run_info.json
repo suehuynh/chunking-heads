@@ -1,0 +1,42 @@
+{
+  "tasks": [
+    "country-capital",
+    "park-country",
+    "present-past",
+    "antonym",
+    "synonym",
+    "next_item",
+    "prev_item",
+    "capitalize"
+  ],
+  "n_prompts": 300,
+  "keep": 0.5,
+  "min_clean": 0.1,
+  "conditions": [
+    "clean",
+    "shuffled_pairs",
+    "unrelated_outputs",
+    "random_both",
+    "all_filler"
+  ],
+  "task_options": {
+    "country-capital": {},
+    "park-country": {
+      "input_len": 5,
+      "random_demos": true
+    },
+    "present-past": {},
+    "antonym": {},
+    "synonym": {},
+    "next_item": {
+      "random_demos": true
+    },
+    "prev_item": {
+      "random_demos": true
+    },
+    "capitalize": {}
+  },
+  "n_shot": 10,
+  "lth_list": "per_shot",
+  "file_order_demos": true
+}
