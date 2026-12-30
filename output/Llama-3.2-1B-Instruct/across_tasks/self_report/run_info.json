@@ -1,0 +1,70 @@
+{
+  "tasks": [
+    "country-capital",
+    "park-country",
+    "present-past",
+    "antonym",
+    "synonym",
+    "next_item",
+    "prev_item",
+    "capitalize"
+  ],
+  "conditions": [
+    "clean"
+  ],
+  "formats": [
+    "plain_cloze",
+    "plain_mc",
+    "chat_cloze",
+    "chat_mc"
+  ],
+  "n_shot": 10,
+  "n_prompts": 50,
+  "labels": {
+    "capital": [
+      " the capital city of its input",
+      "the capital city of the input"
+    ],
+    "country": [
+      " the country its input is in",
+      "the country the input is in"
+    ],
+    "opposite": [
+      " the opposite of its input",
+      "the opposite (antonym) of the input"
+    ],
+    "synonym": [
+      " a word with the same meaning as its input",
+      "a word with the same meaning (synonym)"
+    ],
+    "past": [
+      " the past tense of its input",
+      "the past tense of the input"
+    ],
+    "capitalized": [
+      " its input with a capital first letter",
+      "the input with a capital first letter"
+    ],
+    "next": [
+      " the item that comes after its input",
+      "the next item after the input in a sequence"
+    ],
+    "previous": [
+      " the item that comes before its input",
+      "the previous item before the input in a sequence"
+    ],
+    "animal": [
+      " an animal",
+      "an animal"
+    ],
+    "random": [
+      " a random unrelated word",
+      "a random word: there is no rule"
+    ]
+  },
+  "question": "What is the rule that maps each word before the colon to the word after it?",
+  "cloze_prefix": "The rule is: each output is",
+  "chance": 0.1,
+  "cloze_score": "mean log-prob per token (sum kept as *_sum)",
+  "calibration": "minus the same scores after content-free filler demos (same template, option order)"
+}

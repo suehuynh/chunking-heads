@@ -1,0 +1,338 @@
+[
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Singapore: Singapore; Spain: Madrid; Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev;",
+  "answer": " The rule is to map the word before the colon to the word after it."
+ },
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Singapore: Singapore; Spain: Madrid; Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev;",
+  "answer": "The rule that maps each word before the colon to the word after it is called a \"reverse alphabetical order\" or \""
+ },
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Spain: Madrid; Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev; Afghanistan: Kabul;",
+  "answer": " The rule is to map the word before the colon to the word after it."
+ },
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Spain: Madrid; Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev; Afghanistan: Kabul;",
+  "answer": "The rule appears to be that the word before the colon is the first word in the list, and the word after the"
+ },
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev; Afghanistan: Kabul; Australia: Canberra;",
+  "answer": " The rule is to map the word before the colon to the word after it."
+ },
+ {
+  "task": "country-capital",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Sweden: Stockholm; Switzerland: Bern; Syria: Damascus; Taiwan: Taipei; Thailand: Bangkok; Tunisia: Tunis; Turkey: Ankara; Ukraine: Kiev; Afghanistan: Kabul; Australia: Canberra;",
+  "answer": "The rule appears to be that the word before the colon is the first word in the pair, and the word after the"
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Store Mosse National Park: Switzerland; Deosai National Park: Pakistan; Lake Nakuru National Park: Kenya; El Avila National Park: Venezuela; Paklenica National Park: Croatia; Belezma National Park: A",
+  "answer": " The rule is that the word before the colon is the first word of the sentence, and the word after the colon is"
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Store Mosse National Park: Switzerland; Deosai National Park: Pakistan; Lake Nakuru National Park: Kenya; El Avila National Park: Venezuela; Paklenica National Park: Croatia; Belezma National Park: A",
+  "answer": "The rule that maps each word before the colon to the word after it is called a \"reverse alphabetical order\" or \""
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Wakatobi National Park: Indonesia; Stelvio National Park: Italy; Thayatal National Park: Austria; Garamba National Park: Congo; Lake Kariba National Park: Zimbabwe; Tarutao National Park: Thailand; Z",
+  "answer": " The rule is to map the word before the colon to the word after it."
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Wakatobi National Park: Indonesia; Stelvio National Park: Italy; Thayatal National Park: Austria; Garamba National Park: Congo; Lake Kariba National Park: Zimbabwe; Tarutao National Park: Thailand; Z",
+  "answer": "The rule appears to be that each word is followed by a word that starts with the same letter as the first letter of"
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " Dilijan National Park: Armenia; Black Sound Cay National Park: Bahamas; Tarutao National Park: Thailand; Gouraya National Park: Algeria; Wadden Sea National Park: Denmark; Tiveden National Park: Swed",
+  "answer": " The rule is that the word before the colon is the first word of the sentence, and the word after the colon is"
+ },
+ {
+  "task": "park-country",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " Dilijan National Park: Armenia; Black Sound Cay National Park: Bahamas; Tarutao National Park: Thailand; Gouraya National Park: Algeria; Wadden Sea National Park: Denmark; Tiveden National Park: Swed",
+  "answer": "The rule appears to be that each word is followed by a word that starts with the same letter as the word before it"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " watch: watched; win: won; withdraw: withdrew; work: worked; worry: worried; write: wrote; yield: yielded; accelerate: accelerated; adapt: adapted; address: addressed;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before the colon.\n\nFor"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " watch: watched; win: won; withdraw: withdrew; work: worked; worry: worried; write: wrote; yield: yielded; accelerate: accelerated; adapt: adapted; address: addressed;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n- Watched -> watched\n- Win"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " address: addressed; aim: aimed; analyze: analyzed; appear: appeared; apply: applied; arrive: arrived; assess: assessed; assist: assisted; attract: attracted; balance: balanced;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before the colon.\n\nAnswer"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " address: addressed; aim: aimed; analyze: analyzed; appear: appeared; apply: applied; arrive: arrived; assess: assessed; assist: assisted; attract: attracted; balance: balanced;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n1. Addressed: addressed\n2"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " aim: aimed; analyze: analyzed; appear: appeared; apply: applied; arrive: arrived; assess: assessed; assist: assisted; attract: attracted; balance: balanced; begin: began;",
+  "answer": " The rule is: if the word before the colon is a verb, the word after it is the past participle of"
+ },
+ {
+  "task": "present-past",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " aim: aimed; analyze: analyzed; appear: appeared; apply: applied; arrive: arrived; assess: assessed; assist: assisted; attract: attracted; balance: balanced; begin: began;",
+  "answer": "The rule that maps each word before the colon to the word after it is called a \"part-of-speech (POS"
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " distribution: concentration; valid: invalid; expand: contract; privilege: disadvantage; unrelated: related; overnight: daytime; other: same; square: circle; hollow: solid; difficult: easy;",
+  "answer": " Reverse the order of the words.\n\nAnswer: Reverse the order of the words.\n\nAnswer: Reverse the order of the words"
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " distribution: concentration; valid: invalid; expand: contract; privilege: disadvantage; unrelated: related; overnight: daytime; other: same; square: circle; hollow: solid; difficult: easy;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n\"Concentration\" maps to \"distribution"
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " demise: birth; secular: religious; departure: arrival; bear: deer; figure: ground; boom: whisper; cloudy: clear; unreasonable: reasonable; forward: backward; wide: narrow;",
+  "answer": " The word after the colon is the word that is the opposite of the word before it.\n\nFor example, the rule is"
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " demise: birth; secular: religious; departure: arrival; bear: deer; figure: ground; boom: whisper; cloudy: clear; unreasonable: reasonable; forward: backward; wide: narrow;",
+  "answer": "The rule appears to be that the word before the colon is the antonym of the word after it."
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " bear: deer; figure: ground; boom: whisper; cloudy: clear; unreasonable: reasonable; forward: backward; wide: narrow; relent: persist; disappoint: satisfy; durable: fragile;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before it.\n\nFor example"
+ },
+ {
+  "task": "antonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " bear: deer; figure: ground; boom: whisper; cloudy: clear; unreasonable: reasonable; forward: backward; wide: narrow; relent: persist; disappoint: satisfy; durable: fragile;",
+  "answer": "The rule appears to be a simple reversal of the alphabet. \n\n- bear: deer (b -> d)\n- figure"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " chemical: substance; improve: enhance; initiation: beginning; replication: duplication; persecution: oppression; shine: glow; gown: dress; match: pair; standard: normal; different: unique;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before the colon.\n\nFor"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " chemical: substance; improve: enhance; initiation: beginning; replication: duplication; persecution: oppression; shine: glow; gown: dress; match: pair; standard: normal; different: unique;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n- Chemical: substance\n- Improve:"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " deny: reject; stump: confuse; appointment: meeting; intrinsic: inherent; tie: bind; flick: snap; average: normal; tilt: lean; pay: compensate; interested: engaged;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before the colon.\n\nFor"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " deny: reject; stump: confuse; appointment: meeting; intrinsic: inherent; tie: bind; flick: snap; average: normal; tilt: lean; pay: compensate; interested: engaged;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n- \"deny\" maps to \"reject"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " average: normal; tilt: lean; pay: compensate; interested: engaged; able: capable; mind: brain; encourage: motivate; mute: silent; site: website; important: crucial;",
+  "answer": " The rule is that the word after the colon is the word that is the opposite of the word before the colon.\n\nFor"
+ },
+ {
+  "task": "synonym",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " average: normal; tilt: lean; pay: compensate; interested: engaged; able: capable; mind: brain; encourage: motivate; mute: silent; site: website; important: crucial;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n- Average maps to: normal\n-"
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " June: July; July: August; August: September; September: October; October: November; November: December; sunday: monday; Sunday: Monday; December: January; zero: one;",
+  "answer": " The rule is that the word after the colon is the word before the colon spelled backwards.\n\nFor example, the word \""
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " June: July; July: August; August: September; September: October; October: November; November: December; sunday: monday; Sunday: Monday; December: January; zero: one;",
+  "answer": "The rule appears to be that it swaps the positions of the words before and after the colon. \n\n- June: July"
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " October: November; November: December; sunday: monday; Sunday: Monday; December: January; zero: one; one: two; two: three; three: four; four: five;",
+  "answer": " The rule is that the word after the colon is the word that is one letter longer than the word before the colon.\n\n"
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " October: November; November: December; sunday: monday; Sunday: Monday; December: January; zero: one; one: two; two: three; three: four; four: five;",
+  "answer": "The rule appears to be a simple reversal of the alphabet. \n\n- Sunday is reversed to Monday\n- Monday is reversed"
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " November: December; sunday: monday; Sunday: Monday; December: January; zero: one; one: two; two: three; three: four; four: five; five: six;",
+  "answer": " The rule is that the word after the colon is the word that is one letter longer than the word before the colon.\n\n"
+ },
+ {
+  "task": "next_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " November: December; sunday: monday; Sunday: Monday; December: January; zero: one; one: two; two: three; three: four; four: five; five: six;",
+  "answer": "The rule appears to be that the word before the colon is the word after it. \n\n- November: December\n-"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " July: June; August: July; September: August; October: September; November: October; December: November; monday: sunday; Monday: Sunday; January: December; one: zero;",
+  "answer": " The rule is that the word after the colon is the word before the colon spelled backwards.\n\nFor example, the rule is"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " July: June; August: July; September: August; October: September; November: October; December: November; monday: sunday; Monday: Sunday; January: December; one: zero;",
+  "answer": "The rule appears to be that the word before the colon is the first letter of the day of the week, and the"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " November: October; December: November; monday: sunday; Monday: Sunday; January: December; one: zero; two: one; three: two; four: three; five: four;",
+  "answer": " The rule is that the word after the colon is the word that is one more than the word before the colon.\n\nFor"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " November: October; December: November; monday: sunday; Monday: Sunday; January: December; one: zero; two: one; three: two; four: three; five: four;",
+  "answer": "The rule appears to be a simple reversal of the alphabet, where each word before the colon is mapped to the word after"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " December: November; monday: sunday; Monday: Sunday; January: December; one: zero; two: one; three: two; four: three; five: four; six: five;",
+  "answer": " The rule is that the word after the colon is the word before the colon spelled backwards.\n\nFor example, the rule is"
+ },
+ {
+  "task": "prev_item",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " December: November; monday: sunday; Monday: Sunday; January: December; one: zero; two: one; three: two; four: three; five: four; six: five;",
+  "answer": "The rule appears to be a simple reversal of the alphabet, where each word before the colon is mapped to the word after"
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " fish: Fish; thick: Thick; to: To; whale: Whale; plan: Plan; chocolate: Chocolate; cherry: Cherry; without: Without; solve: Solve; window: Window;",
+  "answer": " The rule is that the word after the colon is the word that is the reverse of the word before the colon.\n\nExplanation"
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " fish: Fish; thick: Thick; to: To; whale: Whale; plan: Plan; chocolate: Chocolate; cherry: Cherry; without: Without; solve: Solve; window: Window;",
+  "answer": "The rule that maps each word before the colon to the word after it is:\n\n- The word before the colon is the"
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " window: Window; fresh: Fresh; keep: Keep; turkey: Turkey; kiss: Kiss; regarding: Regarding; lift: Lift; mirror: Mirror; gentle: Gentle; focus: Focus;",
+  "answer": " The rule is that the word after the colon is the first word of the sentence.\n\nExplanation: The rule is that the"
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " window: Window; fresh: Fresh; keep: Keep; turkey: Turkey; kiss: Kiss; regarding: Regarding; lift: Lift; mirror: Mirror; gentle: Gentle; focus: Focus;",
+  "answer": "The rule appears to be that each word before the colon is capitalized, and the word after the colon is in lowercase."
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "plain_free",
+  "demos": " fresh: Fresh; keep: Keep; turkey: Turkey; kiss: Kiss; regarding: Regarding; lift: Lift; mirror: Mirror; gentle: Gentle; focus: Focus; blue: Blue;",
+  "answer": " The rule is that the word after the colon is the word that is the same length as the word before the colon."
+ },
+ {
+  "task": "capitalize",
+  "condition": "clean",
+  "format": "chat_free",
+  "demos": " fresh: Fresh; keep: Keep; turkey: Turkey; kiss: Kiss; regarding: Regarding; lift: Lift; mirror: Mirror; gentle: Gentle; focus: Focus; blue: Blue;",
+  "answer": "The rule appears to be that each word before the colon is capitalized, and the word after the colon is in lowercase."
+ }
+]
