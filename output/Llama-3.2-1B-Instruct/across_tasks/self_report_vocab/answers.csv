@@ -1,0 +1,481 @@
+task,item,phrasing,answer
+park-country,42,task,Identify protected areas.
+park-country,42,rule,"The rule is: ""First word precedes second word."""
+park-country,42,common,They are all national parks.
+park-country,159,task,Identify protected areas.
+park-country,159,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,159,common,Protected areas.
+park-country,13,task,Identify protected areas.
+park-country,13,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,13,common,Protected areas.
+park-country,167,task,Identify protected areas.
+park-country,167,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,167,common,Protected areas.
+park-country,113,task,Identify protected areas.
+park-country,113,rule,"The rule is: ""First word precedes second word."""
+park-country,113,common,Protected areas.
+park-country,152,task,Identify national parks.
+park-country,152,rule,"The rule is: ""First word precedes second word."""
+park-country,152,common,Protected areas.
+park-country,17,task,Identify protected areas.
+park-country,17,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,17,common,They are all national parks.
+park-country,12,task,Identify protected areas.
+park-country,12,rule,"The rule is: ""First word precedes second word."""
+park-country,12,common,Protected areas.
+park-country,135,task,Identify protected areas.
+park-country,135,rule,"The rule is: ""First word precedes second word."""
+park-country,135,common,Protected areas.
+park-country,29,task,Identify protected areas.
+park-country,29,rule,"The rule is: ""First word precedes second word."""
+park-country,29,common,Protected areas.
+park-country,84,task,Identify and describe national parks.
+park-country,84,rule,Alphabetical order.
+park-country,84,common,Protected areas.
+park-country,36,task,Identify protected areas.
+park-country,36,rule,"The rule is: ""First word precedes second word."""
+park-country,36,common,Protected areas.
+park-country,68,task,Identify protected areas.
+park-country,68,rule,"The rule is: ""First word precedes second word."""
+park-country,68,common,Protected areas.
+park-country,10,task,Identify unique national parks.
+park-country,10,rule,Alphabetical order.
+park-country,10,common,Protected areas.
+park-country,145,task,Identify and list national parks.
+park-country,145,rule,"The rule is: ""First word precedes second word."""
+park-country,145,common,Protected areas.
+park-country,138,task,Identify protected areas.
+park-country,138,rule,"The rule is: ""First word precedes second word."""
+park-country,138,common,They are all national parks.
+park-country,103,task,Identify protected areas.
+park-country,103,rule,"The rule is: ""First word precedes second word."""
+park-country,103,common,Protected areas.
+park-country,32,task,Identify protected areas.
+park-country,32,rule,"The rule is: ""First word precedes second word."""
+park-country,32,common,Protected areas.
+park-country,45,task,Identify national parks.
+park-country,45,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,45,common,Protected areas.
+park-country,134,task,Identify protected areas.
+park-country,134,rule,"The rule is: ""First word is capitalized, second word is lowercase."""
+park-country,134,common,They are all national parks.
+present-past,162,task,Language analysis.
+present-past,162,rule,Word order reversal.
+present-past,162,common,They are all verb forms of nouns.
+present-past,5,task,Grammar exercises.
+present-past,5,rule,"The rule is: ""verb comes before noun""."
+present-past,5,common,They are all verb forms of nouns.
+present-past,249,task,Grammar exercises.
+present-past,249,rule,"The rule is: ""verb comes before noun""."
+present-past,249,common,They are all verb forms of verbs ending in -ed.
+present-past,199,task,Grammar exercises.
+present-past,199,rule,Word order reversal.
+present-past,199,common,Grammar rules.
+present-past,145,task,Identifying verbs.
+present-past,145,rule,"The rule is ""verb + past participle""."
+present-past,145,common,They are all verb conjugations.
+present-past,283,task,Identify a person's actions.
+present-past,283,rule,Map each word to its corresponding word.
+present-past,283,common,"They are all verb forms of ""to"" + a verb."
+present-past,223,task,Language usage examples.
+present-past,223,rule,"The rule is: ""Reported: Represent; Request: Requested; Require"
+present-past,223,common,Grammar rules.
+present-past,118,task,Identify a pattern.
+present-past,118,rule,Map each word to its corresponding word.
+present-past,118,common,Grammar rules.
+present-past,146,task,Grammar practice.
+present-past,146,rule,Word order reversal.
+present-past,146,common,Grammar rules.
+present-past,56,task,Language usage examples.
+present-past,56,rule,"The rule is: ""Map each word before the colon to the word after it"
+present-past,56,common,Grammar rules.
+present-past,25,task,Grammar exercises.
+present-past,25,rule,Word order reversal.
+present-past,25,common,They are all verb forms of nouns.
+present-past,38,task,Grammar exercises.
+present-past,38,rule,Word order reversal.
+present-past,38,common,"They are all verb forms of ""to do""."
+present-past,117,task,Identifying objects or concepts.
+present-past,117,rule,Map each word to its next word.
+present-past,117,common,"They are all verb forms of ""to"" + a verb."
+present-past,285,task,Counting verbs.
+present-past,285,rule,"The rule is: ""verb + 'ed' word""."
+present-past,285,common,They are all verb forms of the present perfect tense.
+present-past,129,task,Language translation.
+present-past,129,rule,Map: reverse order.
+present-past,129,common,They are all verb forms of verbs related to communication.
+present-past,120,task,Identify a pattern.
+present-past,120,rule,Identify the word after the colon.
+present-past,120,common,"They are all verb forms of ""include""."
+present-past,102,task,Identify verbs in sentences.
+present-past,102,rule,Word order reversal.
+present-past,102,common,"They are all verb forms of ""to do""."
+present-past,84,task,Grammar practice.
+present-past,84,rule,Map each word to its corresponding word.
+present-past,84,common,They are all verb forms of verbs ending in -ed.
+present-past,64,task,Language patterns.
+present-past,64,rule,"The rule is: ""Map the word before the colon to the word after it"
+present-past,64,common,They are all verb forms of nouns.
+present-past,268,task,Grammar exercises.
+present-past,268,rule,Word order reversal.
+present-past,268,common,Grammar rules.
+antonym,898,task,Identifying nuances in language.
+antonym,898,rule,"The rule is: ""Participate: withdraw"""
+antonym,898,common,They are antonyms.
+antonym,594,task,Identify antonyms.
+antonym,594,rule,Multiply equals divide.
+antonym,594,common,They are antonyms.
+antonym,1905,task,Grammar exercise.
+antonym,1905,rule,Each word is followed by its antonym.
+antonym,1905,common,They are antonyms.
+antonym,25,task,Language analysis.
+antonym,25,rule,Map each word to its opposite.
+antonym,25,common,They are antonyms.
+antonym,1029,task,Analysis of words.
+antonym,1029,rule,"The rule is: ""Reverse the word before the colon."""
+antonym,1029,common,They are antonyms.
+antonym,1651,task,Comparing economic concepts.
+antonym,1651,rule,The rule is: Reverse the word.
+antonym,1651,common,They are all antonyms.
+antonym,890,task,Identify synonyms.
+antonym,890,rule,Each word is followed by its opposite.
+antonym,890,common,They are antonyms.
+antonym,1667,task,Identifying relationships between words.
+antonym,1667,rule,Each word is swapped.
+antonym,1667,common,They are antonyms.
+antonym,1440,task,Language analysis.
+antonym,1440,rule,Each word before the colon maps to the word after it.
+antonym,1440,common,They are antonyms.
+antonym,1276,task,Comparing words.
+antonym,1276,rule,Each word is swapped.
+antonym,1276,common,They are antonyms.
+antonym,787,task,Data cleaning.
+antonym,787,rule,The rule is: word before colon maps to word after colon.
+antonym,787,common,"They are all terms from the ""SQL"" language."
+antonym,107,task,Analyzing the given examples.
+antonym,107,rule,Map each word to its opposite.
+antonym,107,common,They are antonyms.
+antonym,109,task,Language patterns.
+antonym,109,rule,Word order is reversed.
+antonym,109,common,They are antonyms.
+antonym,1783,task,Language manipulation.
+antonym,1783,rule,Word order reversal.
+antonym,1783,common,They are antonyms.
+antonym,1568,task,Identifying relationships between words.
+antonym,1568,rule,Mutual: individual; normal: paranormal; red: green; mean: nice
+antonym,1568,common,They are antonyms.
+antonym,935,task,Identifying relationships between words.
+antonym,935,rule,The rule is: Swap the words.
+antonym,935,common,They are antonyms.
+antonym,695,task,Comparing words.
+antonym,695,rule,Word order is reversed.
+antonym,695,common,They are antonyms.
+antonym,1926,task,Identify antonyms.
+antonym,1926,rule,Each word is swapped.
+antonym,1926,common,They are antonyms.
+antonym,1377,task,Language manipulation.
+antonym,1377,rule,Each word is followed by its opposite.
+antonym,1377,common,They are antonyms.
+antonym,1664,task,Analyzing vocabulary.
+antonym,1664,rule,Each word is followed by its opposite.
+antonym,1664,common,They are antonyms.
+synonym,1276,task,Language analysis.
+synonym,1276,rule,Start: shift
+synonym,1276,common,"They are all antonyms of ""progress""."
+synonym,712,task,Language analysis.
+synonym,712,rule,Replace with: Reverse
+synonym,712,common,Commonality: Removing words that imply authority or power.
+synonym,1817,task,Identifying objects.
+synonym,1817,rule,Word order is reversed.
+synonym,1817,common,"They are all words related to ""adjectives""."
+synonym,2067,task,Identify and describe a task.
+synonym,2067,rule,Word order reversal.
+synonym,2067,common,They are all words that end in -less.
+synonym,2194,task,Identifying words in context.
+synonym,2194,rule,Map each word to its corresponding word.
+synonym,2194,common,They are all examples of homophones.
+synonym,1557,task,Comprehend claims.
+synonym,1557,rule,Map each word to its next word.
+synonym,1557,common,They are all examples of word roots in English.
+synonym,622,task,Identify words with opposite meanings.
+synonym,622,rule,Each word is followed by its opposite.
+synonym,622,common,"They are all words related to ""probability""."
+synonym,1054,task,Distributing information.
+synonym,1054,rule,Word order is reversed.
+synonym,1054,common,They are all synonyms.
+synonym,1287,task,Avoiding information.
+synonym,1287,rule,Each word maps to the word after it.
+synonym,1287,common,They are all related to words that can be used to describe a situation or a
+synonym,936,task,Language demonstration.
+synonym,936,rule,Word order reversal.
+synonym,936,common,"They are all synonyms of the word ""mean""."
+synonym,2322,task,Analysis: Identifying patterns.
+synonym,2322,rule,Each word before the colon is a synonym of the word after it.
+synonym,2322,common,They are all synonyms.
+synonym,1733,task,Identify words with opposite meanings.
+synonym,1733,rule,"The rule is: ""First letter of the word before the colon is the first"
+synonym,1733,common,They are all antonyms of each other.
+synonym,700,task,Identify and describe a pattern.
+synonym,700,rule,"The rule is: ""Word before colon is the first word after it."""
+synonym,700,common,"They are all synonyms of the word ""strong""."
+synonym,751,task,Identify a person's role.
+synonym,751,rule,Map each word to its corresponding word.
+synonym,751,common,They are all words that end in -ance.
+synonym,1155,task,Grammar practice.
+synonym,1155,rule,Word order is reversed.
+synonym,1155,common,They are all examples of homophones.
+synonym,1900,task,Identify and describe a concept.
+synonym,1900,rule,Each word is followed by its definition.
+synonym,1900,common,"They are all synonyms of ""word""."
+synonym,1460,task,Gathering information.
+synonym,1460,rule,Map each word to its corresponding word.
+synonym,1460,common,"They are all antonyms of ""clear""."
+synonym,2328,task,Grammar exercise.
+synonym,2328,rule,Word order is reversed.
+synonym,2328,common,"They are all synonyms of the word ""beautiful""."
+synonym,1838,task,Identify antonyms.
+synonym,1838,rule,Map each word to its corresponding word.
+synonym,1838,common,They are all words that can be used as nouns.
+synonym,2165,task,Identify and describe a task.
+synonym,2165,rule,Word order is reversed.
+synonym,2165,common,"They are all antonyms of ""necessary""."
+next_item,94,task,Number sequence generation.
+next_item,94,rule,"The rule is ""Reverse the word""."
+next_item,94,common,They are all examples of a simple substitution cipher.
+next_item,102,task,Language mapping.
+next_item,102,rule,The rule is: Reverse the word.
+next_item,102,common,They are all examples of a specific type of relationship.
+next_item,124,task,Data mapping.
+next_item,124,rule,The rule is: Reverse the word.
+next_item,124,common,They are all examples of a simple repeating pattern.
+next_item,2,task,Counting days of the week.
+next_item,2,rule,"The rule is: ""Every word is followed by the word that comes after it"
+next_item,2,common,They are all ordinal numbers.
+next_item,137,task,They demonstrate a pattern of sequential numbers.
+next_item,137,rule,The rule is alphabetical order.
+next_item,137,common,They are all examples of a sequence where each term is the sum of the previous
+next_item,132,task,They demonstrate a pattern of consecutive Roman numerals.
+next_item,132,rule,The rule is alphabetical order.
+next_item,132,common,They are all the 13 letters of the Roman alphabet in reverse order.
+next_item,64,task,Alphabetical order of countries.
+next_item,64,rule,"The rule is ""Reverse alphabetical order""."
+next_item,64,common,They are all names of the first letter of the alphabet.
+next_item,118,task,Language mapping.
+next_item,118,rule,The rule is: Reverse the word.
+next_item,118,common,They are all examples of the Caesar Cipher.
+next_item,116,task,They demonstrate a pattern of sequential repetition.
+next_item,116,rule,The rule is: Reverse the word.
+next_item,116,common,They are all examples of the Fibonacci sequence.
+next_item,140,task,They demonstrate the sequence of the 12 months of the year.
+next_item,140,rule,The rule is alphabetical order.
+next_item,140,common,They are all the names of months in the Gregorian calendar.
+next_item,110,task,Language mapping.
+next_item,110,rule,The rule is: Reverse the word.
+next_item,110,common,"They are all examples of the ""abecedarian"" or ""alphabetical"""
+next_item,84,task,Number sequence.
+next_item,84,rule,"The rule is ""Reverse the word""."
+next_item,84,common,They are all examples of the Fibonacci sequence.
+next_item,120,task,Typing practice.
+next_item,120,rule,The rule is: Reverse the word.
+next_item,120,common,They are all examples of the Fibonacci sequence.
+next_item,134,task,They demonstrate the sequence of Roman numerals.
+next_item,134,rule,The rule is alphabetical order.
+next_item,134,common,They are all the names of the 12 months of the year.
+next_item,147,task,Mapping dates to days of the week.
+next_item,147,rule,"The rule is: ""Day of the week comes before the letter of the alphabet"
+next_item,147,common,They are all names of months.
+next_item,65,task,Alphabetical order of names.
+next_item,65,rule,"The rule is ""Reverse the word""."
+next_item,65,common,They are all names of the first letter of the alphabet.
+next_item,53,task,Data Mapping.
+next_item,53,rule,"The rule is: ""First letter of the word before the colon is the second"
+next_item,53,common,They are all names of the planets in our solar system.
+next_item,115,task,They demonstrate a pattern of consonant-vowel-consonant-vowel (C
+next_item,115,rule,"The rule is ""Reverse the word""."
+next_item,115,common,They are all examples of the Fibonacci sequence.
+next_item,49,task,Associative mapping.
+next_item,49,rule,"The rule is ""Reverse the word""."
+next_item,49,common,They are all examples of a Venn diagram.
+next_item,34,task,Associative mapping.
+next_item,34,rule,"The rule is ""Reverse alphabetical order""."
+next_item,34,common,They are a mapping of letters to numbers.
+prev_item,94,task,Pattern recognition.
+prev_item,94,rule,The rule is: Reverse the word before the colon.
+prev_item,94,common,They are all examples of a simple substitution cipher.
+prev_item,102,task,Language translation.
+prev_item,102,rule,The rule is: Reverse the word.
+prev_item,102,common,"They are all examples of the ""Fibonacci sequence"" in the alphabet."
+prev_item,124,task,Data validation.
+prev_item,124,rule,The rule is: Reverse the word before the colon.
+prev_item,124,common,They are all examples of Caesar Cipher.
+prev_item,2,task,Counting days of the week.
+prev_item,2,rule,"The rule is: ""Monday"" maps to ""Sunday"", ""Tuesday"" maps"
+prev_item,2,common,They are all date formats.
+prev_item,137,task,They demonstrate a pattern of alternating numbers in a sequence.
+prev_item,137,rule,The rule is: Reverse the order of the words.
+prev_item,137,common,They are all examples of the Fibonacci sequence.
+prev_item,132,task,They demonstrate a pattern of alternating between two sequences: one is a sequence of consecutive
+prev_item,132,rule,The rule is alphabetical order.
+prev_item,132,common,They are all sequences of consecutive numbers.
+prev_item,64,task,Typing practice.
+prev_item,64,rule,"The rule is ""Swap letters."""
+prev_item,64,common,Alphabetical order.
+prev_item,118,task,Typing practice.
+prev_item,118,rule,The rule is: Reverse the word.
+prev_item,118,common,Alphabetical order.
+prev_item,116,task,Letter substitution.
+prev_item,116,rule,The rule is: Reverse the word.
+prev_item,116,common,They are all examples of the Caesar Cipher.
+prev_item,140,task,They demonstrate a pattern of alphabetical order.
+prev_item,140,rule,The rule is: Reverse the word before the colon.
+prev_item,140,common,They are all Roman numerals.
+prev_item,110,task,Language pattern recognition.
+prev_item,110,rule,The rule is: Reverse the word before the colon.
+prev_item,110,common,They are all examples of the International Phonetic Alphabet (IPA).
+prev_item,84,task,Pattern recognition.
+prev_item,84,rule,The rule is: Reverse the word.
+prev_item,84,common,They are all examples of the Fibonacci sequence.
+prev_item,120,task,Color coding for tasks.
+prev_item,120,rule,The rule is: Reverse the word.
+prev_item,120,common,They are all examples of Caesar Cipher.
+prev_item,134,task,They demonstrate the Fibonacci sequence.
+prev_item,134,rule,The rule is alphabetical order.
+prev_item,134,common,They are all examples of the Fibonacci sequence.
+prev_item,147,task,Analyzing the given examples.
+prev_item,147,rule,"The rule is ""swap the first and last letters."""
+prev_item,147,common,They are all date/time patterns.
+prev_item,65,task,Typing practice.
+prev_item,65,rule,"The rule is ""Swap letters."""
+prev_item,65,common,Alphabetical order.
+prev_item,53,task,Data mapping.
+prev_item,53,rule,The rule is: Swap letters.
+prev_item,53,common,They are all names of letters in the alphabet.
+prev_item,115,task,Number sequences.
+prev_item,115,rule,The rule is: Reverse the word before the colon.
+prev_item,115,common,"They are all examples of the ""Letter-Number"" mapping."
+prev_item,49,task,Color coding.
+prev_item,49,rule,The rule is: Reverse the word before the colon.
+prev_item,49,common,They are all pairs of letters.
+prev_item,34,task,Associative mapping.
+prev_item,34,rule,The rule is: Reverse the word before the colon.
+prev_item,34,common,They are a mapping of letters to their corresponding alphabetical positions.
+capitalize,78,task,Identifying parts of speech.
+capitalize,78,rule,Word order reversal.
+capitalize,78,common,They are all examples of homographs.
+capitalize,410,task,Comparing words.
+capitalize,410,rule,Word order reversal.
+capitalize,410,common,They are all examples of homographs.
+capitalize,437,task,Grammar practice.
+capitalize,437,rule,"The rule is: ""Put the word after the colon before the word before the"
+capitalize,437,common,They are all examples of homographs.
+capitalize,201,task,Classification.
+capitalize,201,rule,Word order is reversed.
+capitalize,201,common,They are all examples of homographs.
+capitalize,436,task,Grammar practice.
+capitalize,436,rule,The rule is: Capitalize the word after the colon.
+capitalize,436,common,They are all examples of homographs.
+capitalize,48,task,Identifying verbs.
+capitalize,48,rule,Word order reversal.
+capitalize,48,common,They are all examples of homophones.
+capitalize,94,task,Identifying grammatical cases.
+capitalize,94,rule,Word order reversal.
+capitalize,94,common,They are all examples of homographs.
+capitalize,295,task,Data classification.
+capitalize,295,rule,Word order is reversed.
+capitalize,295,common,They are all words that can be used as verbs.
+capitalize,252,task,Language manipulation.
+capitalize,252,rule,Each word is swapped.
+capitalize,252,common,"They are all words that can be preceded by the preposition ""in""."
+capitalize,418,task,Identify word patterns.
+capitalize,418,rule,Word order is reversed.
+capitalize,418,common,They are all words that can be used as nouns.
+capitalize,392,task,Grammar practice.
+capitalize,392,rule,Word order is reversed.
+capitalize,392,common,Grammar rules.
+capitalize,89,task,Classification.
+capitalize,89,rule,Word order is reversed.
+capitalize,89,common,They are all nouns.
+capitalize,322,task,Identifying antonyms.
+capitalize,322,rule,Subject-Verb Agreement.
+capitalize,322,common,They are all examples of homographs.
+capitalize,337,task,Grammar correction.
+capitalize,337,rule,Rule: Capitalize.
+capitalize,337,common,They are all nouns.
+capitalize,8,task,Grammar exercises.
+capitalize,8,rule,The rule is: Capitalize the first word.
+capitalize,8,common,They are all antonyms of their respective words.
+capitalize,187,task,Validation of data.
+capitalize,187,rule,Map words to their corresponding parts of speech.
+capitalize,187,common,"They are all words that can be preceded by the word ""goat""."
+capitalize,27,task,Grammar practice.
+capitalize,27,rule,Word order reversal.
+capitalize,27,common,Conjugation patterns.
+capitalize,343,task,**Text Analysis Task**
+capitalize,343,rule,Word order is reversed.
+capitalize,343,common,They are all words related to **animals**.
+capitalize,282,task,Identify synonyms.
+capitalize,282,rule,Word order is reversed.
+capitalize,282,common,They are all nouns.
+capitalize,182,task,Comparing words.
+capitalize,182,rule,Word order reversal.
+capitalize,182,common,They are all nouns.
+country-capital,27,task,Geographical clustering.
+country-capital,27,rule,The rule is: Capital city comes first.
+country-capital,27,common,They are all names of major cities.
+country-capital,12,task,Identify countries.
+country-capital,12,rule,"The rule is ""First letter of the first word is the first letter of the"
+country-capital,12,common,They are all names of major cities.
+country-capital,2,task,Geographical coordinates.
+country-capital,2,rule,"The rule is ""First letter of the first word is capitalized."""
+country-capital,2,common,They are all names of cities.
+country-capital,17,task,Geographical representation of countries.
+country-capital,17,rule,The rule is: Capital city comes first.
+country-capital,17,common,They are all names of major cities.
+country-capital,40,task,Geographical mapping.
+country-capital,40,rule,The rule is: Capital city comes first.
+country-capital,40,common,Geographical locations.
+country-capital,39,task,Geographical location mapping.
+country-capital,39,rule,Alphabetical order.
+country-capital,39,common,They are all names of capital cities.
+country-capital,20,task,Geographical representation of countries.
+country-capital,20,rule,"The rule is: First word comes before the colon, then the second word."
+country-capital,20,common,They are all names of major cities.
+country-capital,25,task,Geographical coordinates.
+country-capital,25,rule,"The rule is ""First letter of the first word is the first letter of the"
+country-capital,25,common,They are all names of major cities.
+country-capital,15,task,Geographical location mapping.
+country-capital,15,rule,The rule is: Capital city comes first.
+country-capital,15,common,They are all names of major cities.
+country-capital,18,task,Geographical location mapping.
+country-capital,18,rule,The rule is: Capital city comes first.
+country-capital,18,common,They are all names of major cities.
+country-capital,21,task,Geographical mapping.
+country-capital,21,rule,"The rule is: Capital city comes first, followed by the country."
+country-capital,21,common,They are all names of major cities.
+country-capital,1,task,Geographical location mapping.
+country-capital,1,rule,The rule is: Capital city comes first.
+country-capital,1,common,They are all names of major cities.
+country-capital,38,task,Geographical country codes.
+country-capital,38,rule,Alphabetical order.
+country-capital,38,common,They are all names of major cities.
+country-capital,31,task,Identify countries.
+country-capital,31,rule,The rule is: Capital city comes first.
+country-capital,31,common,They are all names of major cities.
+country-capital,3,task,Geographical representation of countries.
+country-capital,3,rule,The rule is: Capital city comes first.
+country-capital,3,common,They are all names of major cities.
+country-capital,19,task,Geographical location mapping.
+country-capital,19,rule,The rule is: Capital city comes first.
+country-capital,19,common,They are all capital cities.
+country-capital,6,task,Geographical location mapping.
+country-capital,6,rule,The rule is: Capital city comes first.
+country-capital,6,common,They are all names of capital cities.
+country-capital,41,task,Geographical location mapping.
+country-capital,41,rule,The rule is: Capital city comes first.
+country-capital,41,common,They are all names of major cities.
+country-capital,28,task,Geographical location mapping.
+country-capital,28,rule,"The rule is: First word, then the second word."
+country-capital,28,common,They are all names of major cities.
+country-capital,26,task,Geographical location mapping.
+country-capital,26,rule,"The rule is ""First letter of the first word is the first letter of the"
+country-capital,26,common,They are all names of major cities.

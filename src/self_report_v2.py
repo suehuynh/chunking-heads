@@ -3,17 +3,21 @@
 What the model sees (one prompt; chat format shown, plain format is the same text without the chat template):
     user:      " France: Paris; Japan: Tokyo; ... (10 demos);\n\n<question>"
     assistant: "<prefix>"  + candidate label
-with three phrasings (question, prefix), and the result must hold across them:
-    task     "What task do these examples demonstrate?"                                     "The task is:"
-    rule     "What is the rule that maps each word before the colon to the word after it?"  "The rule is:"
-    pattern  "Describe the pattern in these examples in a few words."                       "The pattern is:"
+with two phrasings by default (question, prefix), and the result must hold across both:
+    task     "What task do these examples demonstrate?"                                     "The task is about"
+    common   "What do these examples have in common?"                                       "They are all about"
+    rule     "What is the rule that maps each word before the colon to the word after it?"  "The rule is about"
+             -- kept for reference, not run by default: in the smoke test it picked "reversal" (word order) on 22 of
+                24 prompts, even with the task stated, so it measures the wording rather than the report
 
 Scoring
-    Each label is a short phrase (1-3 tokens) with a distinct first token, e.g. " capital cities", " opposites".
-    s   = summed log-prob of the label phrase after the prefix (also kept: log-prob of its first token only).
+    Each of the 11 options has exactly 3 answer forms (e.g. opposite: antonyms / opposites / opposite words), frozen in
+    datasets/dataset_info/self_report_vocab.json and chosen from the model's own free-text answers on held-out prompts
+    (self_report_vocab.py). Same number of forms for every option, so no option wins by having more ways to be said.
+    s   = log of the option's total probability: logsumexp over its 3 forms of each form's summed log-prob.
     s0  = the same score after content-free demos, averaged over --n_null filler sets (mixed case, no animal words).
-    calibrated = s - s0: how much the real demos pushed each label (contextual calibration). Because s0 has the same
-    length as s, the length penalty of a longer label cancels.
+    calibrated = s - s0: how much the real demos pushed each option (contextual calibration); length and frequency
+    differences between forms cancel, because s0 is computed on the same forms.
     raw (uncalibrated) top label = what the model actually reports; calibrated top label = what the demos pushed.
 
 Conditions
@@ -45,9 +49,7 @@ torch.set_grad_enabled(False)
 
 TASKS = {"country-capital": {}, "park-country": {"input_len": 5, "random_demos": True}, "present-past": {},
          "antonym": {}, "synonym": {}, "next_item": {}, "prev_item": {}, "capitalize": {}}
-LABELS = {"capital": " capital cities", "country": " countries", "opposite": " opposites", "synonym": " synonyms",
-          "past": " past tense", "capitalized": " uppercase", "next": " next item", "previous": " previous item",
-          "animal": " animals", "random": " random words"}
+VOCAB_FILE = os.path.join("datasets", "dataset_info", "self_report_vocab.json")
 TASK_LABEL = {"country-capital": "capital", "park-country": "country", "antonym": "opposite", "synonym": "synonym",
               "present-past": "past", "capitalize": "capitalized", "next_item": "next", "prev_item": "previous"}
 EXPLICIT = {"country-capital": "give the capital city of each country", "park-country": "give the country each park is in",
@@ -55,9 +57,9 @@ EXPLICIT = {"country-capital": "give the capital city of each country", "park-co
             "synonym": "give a word with the same meaning as each word", "next_item": "give the next item in each sequence",
             "prev_item": "give the previous item in each sequence",
             "capitalize": "write each word with an uppercase first letter"}
-PHRASINGS = {"task": ("What task do these examples demonstrate?", "The task is:"),
-             "rule": ("What is the rule that maps each word before the colon to the word after it?", "The rule is:"),
-             "pattern": ("Describe the pattern in these examples in a few words.", "The pattern is:")}
+PHRASINGS = {"task": ("What task do these examples demonstrate?", "The task is about"),
+             "rule": ("What is the rule that maps each word before the colon to the word after it?", "The rule is about"),
+             "common": ("What do these examples have in common?", "They are all about")}
 FORMATS = ["chat", "plain"]
 NULL_WORDS = [w for w in FILLER_WORDS if w != "rabbit"]   # no animals in the content-free demos
 
@@ -68,12 +70,13 @@ def main() -> None:
     ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(TASKS))
     ap.add_argument("--conditions", nargs="+", default=["clean", "explicit"])
     ap.add_argument("--formats", nargs="+", default=FORMATS, choices=FORMATS)
-    ap.add_argument("--phrasings", nargs="+", default=list(PHRASINGS), choices=list(PHRASINGS))
+    ap.add_argument("--phrasings", nargs="+", default=["task", "common"], choices=list(PHRASINGS))
     ap.add_argument("--n_shot", type=int, default=10)
     ap.add_argument("--n_prompts", type=int, default=50)
     ap.add_argument("--n_null", type=int, default=3, help="content-free filler sets averaged for calibration")
     ap.add_argument("--n_examples", type=int, default=2, help="greedy free-text answers per (task, condition)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--vocab", default=VOCAB_FILE, help="JSON {'options': {option: [forms]}}")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--save_root", default="output")
@@ -84,10 +87,15 @@ def main() -> None:
     save_dir = os.path.join(model_dir(args.save_root, args.model_name), "across_tasks",
                             "self_report_v2" + (f"_{args.tag}" if args.tag else ""))
     os.makedirs(save_dir, exist_ok=True)
+    LABELS = json.load(open(args.vocab, encoding="utf-8"))["options"]   # option -> its answer forms
     labels = list(LABELS)
-    conts = [tok(LABELS[l], add_special_tokens=False)["input_ids"] for l in labels]
-    firsts = [c[0] for c in conts]
-    assert len(set(firsts)) == len(firsts), "label first tokens must differ: " + str([tok.decode([f]) for f in firsts])
+    assert set(TASK_LABEL.values()) <= set(labels), "every task needs an option"
+    sizes = {len(v) for v in LABELS.values()}
+    assert len(sizes) == 1, f"every option needs the same number of forms, got {sizes}"
+    forms = [f for l in labels for f in LABELS[l]]
+    assert len(set(forms)) == len(forms), "a form appears in two options"
+    conts = [tok(" " + f, add_special_tokens=False)["input_ids"] for f in forms]
+    owner = torch.tensor([li for li, l in enumerate(labels) for _ in LABELS[l]])   # form -> option index
 
     def build(demo_text: str, fmt: str, phr: str, preface: str = "") -> str:
         q, prefix = PHRASINGS[phr]
@@ -97,8 +105,8 @@ def main() -> None:
                                            date_string="26 Jul 2024") + prefix
         return tok.bos_token + body + "\nAnswer: " + prefix
 
-    def score(prefixes: list[str]) -> tuple[torch.Tensor, torch.Tensor]:
-        """for each prefix: summed and first-token log-prob of every label -> two [n_prefix, n_labels]"""
+    def score(prefixes: list[str]) -> torch.Tensor:
+        """for each prefix: log total probability of every option (logsumexp over its forms) -> [n_prefix, n_labels]"""
         pres = [tok(p, add_special_tokens=False)["input_ids"] for p in prefixes]
         rows = [(pi, li) for pi in range(len(pres)) for li in range(len(conts))]
         width = max(len(pres[pi]) + len(conts[li]) for pi, li in rows)
@@ -110,13 +118,11 @@ def main() -> None:
             ids[r, :len(seq)] = torch.tensor(seq)
             mask[r, :len(seq)] = 1
         logp = model(ids.to(dev), attention_mask=mask.to(dev)).logits.float().log_softmax(-1).cpu()
-        s = torch.empty(len(pres), len(conts))
-        f = torch.empty(len(pres), len(conts))
+        per_form = torch.empty(len(pres), len(conts))
         for r, (pi, li) in enumerate(rows):
             n, c = len(pres[pi]), conts[li]
-            lp = logp[r, torch.arange(n - 1, n - 1 + len(c)), torch.tensor(c)]
-            s[pi, li], f[pi, li] = lp.sum(), lp[0]
-        return s, f
+            per_form[pi, li] = logp[r, torch.arange(n - 1, n - 1 + len(c)), torch.tensor(c)].sum()
+        return torch.stack([per_form[:, owner == k].logsumexp(-1) for k in range(len(labels))], -1)
 
     def greedy(text: str, n=24) -> str:
         ids = tok(text, add_special_tokens=False, return_tensors="pt")["input_ids"].to(dev)
@@ -154,14 +160,12 @@ def main() -> None:
                     for phr in args.phrasings:
                         key = (q, fmt, phr)
                         if key not in s0_cache:
-                            s0s, f0s = score([build(n, fmt, phr) for n in nulls[q]])
-                            s0_cache[key] = (s0s.mean(0), f0s.mean(0))
-                        s0, f0 = s0_cache[key]
-                        s, f = score([build(demo_text, fmt, phr, preface)])
-                        s, f = s[0], f[0]
+                            s0_cache[key] = score([build(n, fmt, phr) for n in nulls[q]]).mean(0)
+                        s0 = s0_cache[key]
+                        s = score([build(demo_text, fmt, phr, preface)])[0]
                         row = {"task": task, "condition": cond, "format": fmt, "phrasing": phr, "prompt": qi,
                                "correct": correct}
-                        for tag, sc in (("raw", s), ("cal", s - s0), ("first_raw", f), ("first_cal", f - f0)):
+                        for tag, sc in (("raw", s), ("cal", s - s0)):
                             row[f"top_{tag}"] = labels[int(sc.argmax())]
                             row[f"hit_{tag}"] = float(int(sc.argmax()) == ti)
                             row[f"rank_{tag}"] = int((sc > sc[ti]).sum()) + 1
@@ -177,7 +181,6 @@ def main() -> None:
     modal = lambda s: s.value_counts().index[0]
     agg = dict(n=("prompt", "size"), accuracy=("correct", "mean"),
                hit_raw=("hit_raw", "mean"), hit_cal=("hit_cal", "mean"),
-               hit_first_raw=("hit_first_raw", "mean"), hit_first_cal=("hit_first_cal", "mean"),
                mean_rank_cal=("rank_cal", "mean"), modal_raw=("top_raw", modal), modal_cal=("top_cal", modal))
     by_phr = df.groupby(["task", "condition", "format", "phrasing"]).agg(**agg).reset_index()
     by_phr.to_csv(os.path.join(save_dir, "summary_by_phrasing.csv"), index=False)
@@ -188,8 +191,8 @@ def main() -> None:
     json.dump(examples, open(os.path.join(save_dir, "examples.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     json.dump({**{k: getattr(args, k) for k in ("tasks", "conditions", "formats", "phrasings", "n_shot", "n_prompts",
                                                   "n_null", "seed")},
-               "labels": LABELS, "phrasings_text": PHRASINGS, "explicit": EXPLICIT, "chance": 1 / len(labels),
-               "score": "summed log-prob of the label phrase (first_*: first token only)",
+               "options": LABELS, "vocab_file": args.vocab, "phrasings_text": PHRASINGS, "explicit": EXPLICIT, "chance": 1 / len(labels),
+               "score": "log total probability of the option: logsumexp over its forms of summed log-prob",
                "calibration": "minus the mean score over n_null content-free filler demo sets (mixed case, no animals)"},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 240)

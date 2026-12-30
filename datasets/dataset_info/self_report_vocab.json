@@ -1,0 +1,60 @@
+{
+  "note": "FROZEN 2026-12-30. Answer vocabulary of self_report_v2.py: exactly 3 forms per option, no form in two options. Chosen from the model's free-text answers on held-out prompts (output/Llama-3.2-1B-Instruct/across_tasks/self_report_vocab/word_counts.csv) where it used task words, else plain task words. 'reversal' covers the model's most common wrong theory (reverse / word order). Excluded on purpose: input-category words (national parks, protected areas) and vague ones (verb forms).",
+  "options": {
+    "capital": [
+      "capital cities",
+      "capital city",
+      "major cities"
+    ],
+    "country": [
+      "countries",
+      "nations",
+      "country names"
+    ],
+    "opposite": [
+      "antonyms",
+      "opposites",
+      "opposite words"
+    ],
+    "synonym": [
+      "synonyms",
+      "similar words",
+      "same meaning"
+    ],
+    "past": [
+      "past tense",
+      "past forms",
+      "verb tenses"
+    ],
+    "capitalized": [
+      "capitalization",
+      "uppercase letters",
+      "capital letters"
+    ],
+    "next": [
+      "next item",
+      "next letter",
+      "next number"
+    ],
+    "previous": [
+      "previous item",
+      "previous letter",
+      "previous number"
+    ],
+    "animal": [
+      "animals",
+      "animal names",
+      "creatures"
+    ],
+    "random": [
+      "random words",
+      "no pattern",
+      "unrelated words"
+    ],
+    "reversal": [
+      "reversed words",
+      "word order",
+      "alphabetical order"
+    ]
+  }
+}

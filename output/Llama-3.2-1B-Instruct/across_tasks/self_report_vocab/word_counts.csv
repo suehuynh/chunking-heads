@@ -1,0 +1,241 @@
+task,kind,term,share
+antonym,word,antonyms,0.35
+antonym,word,language,0.11666666666666667
+antonym,word,opposite,0.08333333333333333
+antonym,word,identifying,0.06666666666666667
+antonym,word,followed,0.06666666666666667
+antonym,word,identify,0.05
+antonym,word,analysis,0.05
+antonym,word,colon,0.05
+antonym,word,before,0.05
+antonym,word,comparing,0.05
+antonym,word,relationships,0.05
+antonym,word,swapped,0.05
+antonym,word,order,0.05
+antonym,word,map,0.03333333333333333
+antonym,word,reverse,0.03333333333333333
+antonym,phrase,are antonyms,0.3
+antonym,phrase,its opposite,0.08333333333333333
+antonym,phrase,followed by,0.06666666666666667
+antonym,phrase,is followed,0.06666666666666667
+antonym,phrase,word before,0.05
+antonym,phrase,identifying relationships,0.05
+antonym,phrase,relationships between,0.05
+antonym,phrase,is swapped,0.05
+antonym,phrase,word order,0.05
+antonym,phrase,identify antonyms,0.03333333333333333
+antonym,phrase,language analysis,0.03333333333333333
+antonym,phrase,map each,0.03333333333333333
+antonym,phrase,reverse the,0.03333333333333333
+antonym,phrase,is reverse,0.03333333333333333
+antonym,phrase,the colon,0.03333333333333333
+capitalize,word,all,0.3
+capitalize,word,order,0.21666666666666667
+capitalize,word,homographs,0.11666666666666667
+capitalize,word,grammar,0.11666666666666667
+capitalize,word,reversed,0.11666666666666667
+capitalize,word,reversal,0.1
+capitalize,word,nouns,0.08333333333333333
+capitalize,word,identifying,0.06666666666666667
+capitalize,word,practice,0.06666666666666667
+capitalize,word,can,0.06666666666666667
+capitalize,word,classification,0.05
+capitalize,word,capitalize,0.05
+capitalize,word,parts,0.03333333333333333
+capitalize,word,speech,0.03333333333333333
+capitalize,word,comparing,0.03333333333333333
+capitalize,phrase,are all,0.3
+capitalize,phrase,word order,0.21666666666666667
+capitalize,phrase,all examples,0.13333333333333333
+capitalize,phrase,of homographs,0.11666666666666667
+capitalize,phrase,is reversed,0.11666666666666667
+capitalize,phrase,order is,0.11666666666666667
+capitalize,phrase,order reversal,0.1
+capitalize,phrase,all words,0.08333333333333333
+capitalize,phrase,grammar practice,0.06666666666666667
+capitalize,phrase,that can,0.06666666666666667
+capitalize,phrase,can be,0.06666666666666667
+capitalize,phrase,all nouns,0.06666666666666667
+capitalize,phrase,parts of,0.03333333333333333
+capitalize,phrase,of speech,0.03333333333333333
+capitalize,phrase,comparing words,0.03333333333333333
+country-capital,word,geographical,0.31666666666666665
+country-capital,word,all,0.31666666666666665
+country-capital,word,cities,0.31666666666666665
+country-capital,word,first,0.3
+country-capital,word,names,0.3
+country-capital,word,capital,0.25
+country-capital,word,major,0.25
+country-capital,word,comes,0.21666666666666667
+country-capital,word,city,0.2
+country-capital,word,mapping,0.18333333333333332
+country-capital,word,location,0.15
+country-capital,word,countries,0.08333333333333333
+country-capital,word,letter,0.06666666666666667
+country-capital,word,representation,0.05
+country-capital,word,identify,0.03333333333333333
+country-capital,phrase,are all,0.31666666666666665
+country-capital,phrase,names of,0.3
+country-capital,phrase,all names,0.3
+country-capital,phrase,major cities,0.25
+country-capital,phrase,of major,0.25
+country-capital,phrase,city comes,0.2
+country-capital,phrase,capital city,0.2
+country-capital,phrase,comes first,0.2
+country-capital,phrase,is capital,0.2
+country-capital,phrase,geographical location,0.15
+country-capital,phrase,location mapping,0.15
+country-capital,phrase,is first,0.1
+country-capital,phrase,first word,0.1
+country-capital,phrase,the first,0.06666666666666667
+country-capital,phrase,letter of,0.06666666666666667
+next_item,word,all,0.31666666666666665
+next_item,word,reverse,0.23333333333333334
+next_item,word,sequence,0.15
+next_item,word,mapping,0.15
+next_item,word,alphabetical,0.15
+next_item,word,order,0.15
+next_item,word,names,0.11666666666666667
+next_item,word,alphabet,0.06666666666666667
+next_item,word,letter,0.06666666666666667
+next_item,word,fibonacci,0.06666666666666667
+next_item,word,months,0.06666666666666667
+next_item,word,language,0.05
+next_item,word,week,0.05
+next_item,word,numbers,0.05
+next_item,word,roman,0.05
+next_item,phrase,are all,0.31666666666666665
+next_item,phrase,is reverse,0.21666666666666667
+next_item,phrase,reverse the,0.18333333333333332
+next_item,phrase,all examples,0.18333333333333332
+next_item,phrase,alphabetical order,0.13333333333333333
+next_item,phrase,names of,0.1
+next_item,phrase,is alphabetical,0.06666666666666667
+next_item,phrase,letter of,0.06666666666666667
+next_item,phrase,all names,0.06666666666666667
+next_item,phrase,fibonacci sequence,0.06666666666666667
+next_item,phrase,the fibonacci,0.06666666666666667
+next_item,phrase,language mapping,0.05
+next_item,phrase,the week,0.05
+next_item,phrase,all the,0.05
+next_item,phrase,the alphabet,0.05
+park-country,word,protected,0.5166666666666667
+park-country,word,areas,0.5166666666666667
+park-country,word,identify,0.3333333333333333
+park-country,word,second,0.3
+park-country,word,first,0.3
+park-country,word,precedes,0.2
+park-country,word,parks,0.15
+park-country,word,national,0.15
+park-country,word,lowercase,0.1
+park-country,word,capitalized,0.1
+park-country,word,all,0.06666666666666667
+park-country,word,alphabetical,0.03333333333333333
+park-country,word,order,0.03333333333333333
+park-country,word,describe,0.016666666666666666
+park-country,word,unique,0.016666666666666666
+park-country,phrase,protected areas,0.5166666666666667
+park-country,phrase,is first,0.3
+park-country,phrase,first word,0.3
+park-country,phrase,second word,0.3
+park-country,phrase,identify protected,0.25
+park-country,phrase,precedes second,0.2
+park-country,phrase,word precedes,0.2
+park-country,phrase,national parks,0.15
+park-country,phrase,is lowercase,0.1
+park-country,phrase,is capitalized,0.1
+park-country,phrase,capitalized second,0.1
+park-country,phrase,all national,0.06666666666666667
+park-country,phrase,are all,0.06666666666666667
+park-country,phrase,identify national,0.03333333333333333
+park-country,phrase,identify and,0.03333333333333333
+present-past,word,verb,0.3
+present-past,word,all,0.23333333333333334
+present-past,word,grammar,0.23333333333333334
+present-past,word,forms,0.21666666666666667
+present-past,word,order,0.13333333333333333
+present-past,word,reversal,0.11666666666666667
+present-past,word,map,0.11666666666666667
+present-past,word,exercises,0.1
+present-past,word,verbs,0.1
+present-past,word,rules,0.1
+present-past,word,language,0.08333333333333333
+present-past,word,identify,0.08333333333333333
+present-past,word,nouns,0.06666666666666667
+present-past,word,before,0.06666666666666667
+present-past,word,ed,0.05
+present-past,phrase,all verb,0.23333333333333334
+present-past,phrase,are all,0.23333333333333334
+present-past,phrase,forms of,0.21666666666666667
+present-past,phrase,verb forms,0.21666666666666667
+present-past,phrase,order reversal,0.11666666666666667
+present-past,phrase,word order,0.11666666666666667
+present-past,phrase,grammar exercises,0.1
+present-past,phrase,grammar rules,0.1
+present-past,phrase,map each,0.08333333333333333
+present-past,phrase,of nouns,0.06666666666666667
+present-past,phrase,is verb,0.06666666666666667
+present-past,phrase,of verbs,0.05
+present-past,phrase,identify a,0.05
+present-past,phrase,its corresponding,0.05
+present-past,phrase,corresponding word,0.05
+prev_item,word,all,0.26666666666666666
+prev_item,word,reverse,0.21666666666666667
+prev_item,word,colon,0.11666666666666667
+prev_item,word,before,0.11666666666666667
+prev_item,word,sequence,0.11666666666666667
+prev_item,word,order,0.11666666666666667
+prev_item,word,alphabetical,0.11666666666666667
+prev_item,word,letters,0.11666666666666667
+prev_item,word,fibonacci,0.08333333333333333
+prev_item,word,cipher,0.06666666666666667
+prev_item,word,swap,0.06666666666666667
+prev_item,word,mapping,0.06666666666666667
+prev_item,word,recognition,0.05
+prev_item,word,alphabet,0.05
+prev_item,word,caesar,0.05
+prev_item,phrase,are all,0.26666666666666666
+prev_item,phrase,reverse the,0.21666666666666667
+prev_item,phrase,is reverse,0.21666666666666667
+prev_item,phrase,all examples,0.16666666666666666
+prev_item,phrase,word before,0.11666666666666667
+prev_item,phrase,the colon,0.11666666666666667
+prev_item,phrase,before the,0.11666666666666667
+prev_item,phrase,alphabetical order,0.1
+prev_item,phrase,the fibonacci,0.08333333333333333
+prev_item,phrase,fibonacci sequence,0.08333333333333333
+prev_item,phrase,is swap,0.06666666666666667
+prev_item,phrase,pattern recognition,0.05
+prev_item,phrase,caesar cipher,0.05
+prev_item,phrase,typing practice,0.05
+prev_item,phrase,swap letters,0.05
+synonym,word,all,0.31666666666666665
+synonym,word,identify,0.13333333333333333
+synonym,word,order,0.11666666666666667
+synonym,word,synonyms,0.1
+synonym,word,antonyms,0.08333333333333333
+synonym,word,reversed,0.08333333333333333
+synonym,word,describe,0.08333333333333333
+synonym,word,map,0.08333333333333333
+synonym,word,corresponding,0.06666666666666667
+synonym,word,analysis,0.05
+synonym,word,language,0.05
+synonym,word,identifying,0.05
+synonym,word,related,0.05
+synonym,word,opposite,0.05
+synonym,word,information,0.05
+synonym,phrase,are all,0.31666666666666665
+synonym,phrase,word order,0.11666666666666667
+synonym,phrase,all synonyms,0.1
+synonym,phrase,is reversed,0.08333333333333333
+synonym,phrase,order is,0.08333333333333333
+synonym,phrase,all words,0.08333333333333333
+synonym,phrase,describe a,0.08333333333333333
+synonym,phrase,map each,0.08333333333333333
+synonym,phrase,antonyms of,0.06666666666666667
+synonym,phrase,all antonyms,0.06666666666666667
+synonym,phrase,and describe,0.06666666666666667
+synonym,phrase,identify and,0.06666666666666667
+synonym,phrase,its corresponding,0.06666666666666667
+synonym,phrase,corresponding word,0.06666666666666667
+synonym,phrase,synonyms of,0.06666666666666667
