@@ -58,6 +58,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--input_len", type=int, default=1)
     ap.add_argument("--random_demos", action="store_true")
+    ap.add_argument("--n_shot", type=int, default=5, help="shots per prompt")
+    ap.add_argument("--lth_list", default="union", choices=["union", "per_shot"],
+                    help="heads from the union list, or from the --n_shot list (<n>_shot_<task>_heads...json)")
     ap.add_argument("--batch", type=int, default=50)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--save_root", default="output")
@@ -70,13 +73,16 @@ def main() -> None:
     group = cfg.num_attention_heads // cfg.num_key_value_heads
     layers = model.model.layers
     heads = ([tuple(int(x) for x in h.split(",")) for h in args.heads] if args.heads
-             else task_heads(args.save_root, args.model_name, args.d_name))
+             else task_heads(args.save_root, args.model_name, args.d_name,
+                             n_shot=args.n_shot if args.lth_list == "per_shot" else None))
     ids = task_terms(tok, args.d_name)
-    save_dir = os.path.join(model_dir(args.save_root, args.model_name), args.d_name, "attention_transplant"
+    shot_tag = "" if args.n_shot == 5 and args.lth_list == "union" else f"_{args.n_shot}shot"
+    save_dir = os.path.join(model_dir(args.save_root, args.model_name), args.d_name, "attention_transplant" + shot_tag
                             + ("" if args.target == "clean" else f"_target-{args.target}"))
     os.makedirs(save_dir, exist_ok=True)
 
-    pm = PromptMaker(tok, args.d_name, args.n_prompts, args.seed, input_len=args.input_len, random_demos=args.random_demos)
+    pm = PromptMaker(tok, args.d_name, args.n_prompts, args.seed, n_shot=args.n_shot, input_len=args.input_len,
+                     random_demos=args.random_demos)
     clean, answers = pm.make(args.target)   # "clean" below = the target prompt whose values are kept
     roles = clean[0]["roles"]
     L = len(clean[0]["input_ids"])
@@ -186,7 +192,8 @@ def main() -> None:
     summ = df.groupby(["head", "donor"], sort=False)[metrics].mean()
     summ.to_csv(os.path.join(save_dir, "summary.csv"))
     json.dump({"target": args.target, "heads": [f"L{l}H{h}" for l, h in heads], "donors": list(donor_rows), "n_prompts": len(X),
-               "input_len": args.input_len, "random_demos": args.random_demos},
+               "input_len": args.input_len, "random_demos": args.random_demos, "n_shot": args.n_shot,
+               "lth_list": args.lth_list},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 220)
     show = ["match_target", "score_target", "match_animal", "donor_attn_output", "donor_attn_input",

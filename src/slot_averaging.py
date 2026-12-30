@@ -12,15 +12,23 @@ Part A (offline): per-item head outputs z(x) = W_O^h W_V^{kv(h)} RMSNorm_L(x) fo
     antonym outputs alone vs in context vs in shuffled-pair context (H-c: relation info in the slot).
     Also: cosine between each head's real in-context output and the synthetic mean of its output slots.
 
-Part B (in context, causal): on clean country-capital prompts, overwrite the value vectors (the L9H4
-    value-head slice, layer 9) at the 5 output positions, decompose v = mu_cat + r (mu over all in-context
-    output slots of that category, r the item-specific residual), and read L9H4:
+Part B (in context, causal): on clean country-capital prompts, overwrite the value vectors (the CC head's
+    value-head slice) at the demo-output positions, decompose v = mu_cat + r (mu over all in-context
+    output slots of that category, r the item-specific residual), and read the CC heads:
       mu_city + r_city (identity) | mu_city | mu_animal | mu_animal + r_city | mu_city + r_animal |
       mu_city + noise (orthogonal to mu, |r| and 3|r|) | v - projection on mu_city
-    The same on the residual stream entering layer 9 (affects keys, other heads, later LTH).
-    H-c check (antonym, L8H31): output-slot values clean -> shuffled-pairs prompt and back.
+    The same on the residual stream entering that layer (affects keys, other heads, later LTH).
+    H-c check (antonym pair head): output-slot values clean -> shuffled-pairs prompt and back.
 
-Usage: python src/slot_averaging.py
+Heads are not hard-coded; they come from the LTH classification (classify_lth.py) for --n_shot/--lth_list:
+    CC heads    country-capital output-word LTH (kind words_Y), strongest first; the first is the Part B target
+                (5 shots: L9H4, then L12H27, L11H22)
+    ANT head    antonym's strongest pair-dependent LTH (kind pair; L8H31)
+    sender      the strongest attention-head sender of the CC head in the path-patching top edges for that
+                shot count (shuffle_input run; 5 shots: L7H5) -- a non-LTH comparison head; skipped if missing
+Override any of them with --heads NAME=L,H ... (roles cc1 cc2 cc3 ant sender), e.g. --heads cc1=9,4 ant=8,31
+
+Usage: python src/slot_averaging.py --n_shot 10 --lth_list per_shot
 Outputs: output/<model>/slot_averaging/{partA_sets.csv, partA_summary.csv, partA_examples.json,
          partA_real_vs_synthetic.csv, partB.csv, partA_curves.html}
 """
@@ -37,10 +45,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lth_corruption import ANIMAL_TERMS, ANIMAL_WORDS, FILLER_WORDS, build_condition  # noqa: E402
+from route_utils import heads_of_kind, model_dir, parse_heads  # noqa: E402
 from shared_utils.prompt_utils import build_chunk_labeled_prompts, filter_token_pairs_by_length  # noqa: E402
 
 torch.set_grad_enabled(False)
-HEADS = {"L9H4": (9, 4), "L7H5": (7, 5), "L12H27": (12, 27), "L8H31": (8, 31), "L11H22": (11, 22)}
 KS = [1, 2, 4, 8, 16]
 
 
@@ -56,7 +64,43 @@ def main() -> None:
     ap.add_argument("--n_prompts", type=int, default=100)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--save_root", default="output")
+    ap.add_argument("--n_shot", type=int, default=5, help="shots per prompt (in-context pools and part B)")
+    ap.add_argument("--lth_list", default="union", choices=["union", "per_shot"],
+                    help="which LTH classification picks the heads (union: the 5-shot one)")
+    ap.add_argument("--heads", nargs="*", default=[], metavar="ROLE=L,H",
+                    help="override automatic heads; roles: cc1 cc2 cc3 ant sender")
     args = ap.parse_args()
+
+    # ---------- heads (from the classification, not hard-coded) ----------
+    roles = {}
+    cc = heads_of_kind(args.save_root, args.model_name, "country-capital", "words_Y", args.n_shot, args.lth_list)
+    for i, h in enumerate(cc[:3]):
+        roles[f"cc{i + 1}"] = h
+    ant = heads_of_kind(args.save_root, args.model_name, "antonym", "pair", args.n_shot, args.lth_list)
+    if ant:
+        roles["ant"] = ant[0]
+    shot = "" if args.n_shot == 5 and args.lth_list == "union" else f"_{args.n_shot}shot"
+    edges_path = os.path.join(model_dir(args.save_root, args.model_name), "across_tasks", "Behavior",
+                              "EP_top15_edges_per_receiver.json")
+    if "cc1" in roles and os.path.exists(edges_path):
+        edges = json.load(open(edges_path)).get(f"country-capital shuffle_input_seed42_allpos{shot}", {})
+        c1 = f"L{roles['cc1'][0]}H{roles['cc1'][1]}"
+        snd = [e for e in edges.get(c1, []) if "MLP" not in e]
+        if snd:
+            roles["sender"] = parse_heads([snd[0]])[0]
+    for spec in args.heads:
+        role, h = spec.split("=")
+        roles[role] = parse_heads([h])[0]
+    for need in ("cc1", "ant"):
+        if need not in roles:
+            sys.exit(f"no {need} head at {args.n_shot} shots; pass --heads {need}=L,H")
+    name = lambda h: f"L{h[0]}H{h[1]}"
+    HEADS = {name(h): h for h in roles.values()}
+    CC = name(roles["cc1"])
+    CC_ALL = [name(roles[r]) for r in ("cc1", "cc2", "cc3") if r in roles]
+    ANT = name(roles["ant"])
+    SND = name(roles["sender"]) if "sender" in roles else None
+    print("heads:", {r: name(h) for r, h in roles.items()}, flush=True)
 
     tok = AutoTokenizer.from_pretrained(args.model_name)
     model = AutoModelForCausalLM.from_pretrained(args.model_name, dtype=torch.float32, attn_implementation="eager").eval()
@@ -65,7 +109,8 @@ def main() -> None:
     group = cfg.num_attention_heads // cfg.num_key_value_heads
     layers = model.model.layers
     W_U, final_norm = model.lm_head.weight, model.model.norm
-    save_dir = os.path.join(args.save_root, args.model_name.split("/")[-1], "slot_averaging")
+    save_dir = os.path.join(args.save_root, args.model_name.split("/")[-1],
+                            "slot_averaging" + ("" if args.n_shot == 5 else f"_{args.n_shot}shot"))
     os.makedirs(save_dir, exist_ok=True)
 
     def term_ids(terms):
@@ -109,11 +154,11 @@ def main() -> None:
         crng = random.Random(f"{args.seed}-{cond}")
         prompts, outs = [], []
         for q in q_idx:
-            demos = [d[(q - 5 + j) % len(d)] for j in range(5)]
+            demos = [d[(q - args.n_shot + j) % len(d)] for j in range(args.n_shot)]
             items, ans = build_condition(cond, demos, d[q], crng)
-            p = build_chunk_labeled_prompts(items, tok, 5, [5])[0]
-            p["answer"], p["out_words"] = ans, [it["output"] for it in items[:5]]
-            p["in_words"] = [it["input"] for it in items[:5]]
+            p = build_chunk_labeled_prompts(items, tok, args.n_shot, [args.n_shot])[0]
+            p["answer"], p["out_words"] = ans, [it["output"] for it in items[:args.n_shot]]
+            p["in_words"] = [it["input"] for it in items[:args.n_shot]]
             prompts.append(p)
         return prompts
 
@@ -213,7 +258,7 @@ def main() -> None:
                     if own:
                         row["own_country_rank"] = own[si]
                     rows.append(row)
-                if hname in ("L9H4", "L8H31") and k in (1, 16):
+                if hname in (CC, ANT) and k in (1, 16):
                     for si in range(3):
                         top = logits[si].topk(10).indices                # logits of the last term list decoded
                         examples.append({"pool": pname, "head": hname, "k": k,
@@ -236,6 +281,8 @@ def main() -> None:
     summ = A.groupby(["pool", "head", "k"]).mean(numeric_only=True).drop(columns="set").reset_index()
     summ.to_csv(os.path.join(save_dir, "partA_summary.csv"), index=False)
     json.dump(examples, open(os.path.join(save_dir, "partA_examples.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump({"n_shot": args.n_shot, "lth_list": args.lth_list, "heads": {r: name(h) for r, h in roles.items()}},
+              open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
 
     # real head output vs the synthetic mean of its own output slots (clean prompts)
     rv = []
@@ -252,7 +299,7 @@ def main() -> None:
     pd.DataFrame(rv).to_csv(os.path.join(save_dir, "partA_real_vs_synthetic.csv"), index=False)
 
     # ---------- Part B: causal slot interventions on clean country-capital prompts ----------
-    L, H = HEADS["L9H4"]
+    L, H = HEADS[CC]
     kv = H // group
     cc_clean, cc_animal = P[("country-capital", "clean")], P[("country-capital", "animal_outputs")]
     xc, xa = R[("country-capital", "clean")]["hid"][L], R[("country-capital", "animal_outputs")]["hid"][L]   # [n, 5, d]
@@ -285,7 +332,7 @@ def main() -> None:
                 rp = (L, fn)
             r = forward(cc_clean, [L], value_patch=vp, resid_patch=rp)
             acc = (r["logits"].argmax(-1) == answer_ids).float().mean().item()
-            for hname in ["L9H4", "L11H22", "L12H27"]:
+            for hname in CC_ALL:
                 row = {"task": "country-capital", "space": space, "intervention": cname, "head": hname, "accuracy": acc,
                        "head_out_norm": r["z"][hname].norm(dim=-1).mean().item()}
                 for tname in ["city", "animal"]:
@@ -294,8 +341,8 @@ def main() -> None:
                 brows.append(row)
         print(f"part B {space} done", flush=True)
 
-    # H-c: antonym L8H31, output-slot values swapped between clean and shuffled-pairs prompts
-    L8, H8 = HEADS["L8H31"]
+    # H-c: antonym pair head, output-slot values swapped between clean and shuffled-pairs prompts
+    L8, H8 = HEADS[ANT]
     kv8 = H8 // group
     ac, ash = P[("antonym", "clean")], P[("antonym", "shuffled_pairs")]
     v_clean = v_slice(L8, H8, R[("antonym", "clean")]["hid"][L8])
@@ -309,10 +356,10 @@ def main() -> None:
                 o[:, pos, kv8 * d_head:(kv8 + 1) * d_head] = new[s:s + o.shape[0]]
             vp = (L8, fn)
         r = forward(prompts, [L8], value_patch=vp)
-        m, rk, sc, _ = decode(r["z"]["L8H31"], TERMS["antonym"])
-        brows.append({"task": "antonym", "space": "value", "intervention": cname, "head": "L8H31",
+        m, rk, sc, _ = decode(r["z"][ANT], TERMS["antonym"])
+        brows.append({"task": "antonym", "space": "value", "intervention": cname, "head": ANT,
                       "antonym_match": m.mean().item(), "antonym_score": sc.mean().item(),
-                      "head_out_norm": r["z"]["L8H31"].norm(dim=-1).mean().item()})
+                      "head_out_norm": r["z"][ANT].norm(dim=-1).mean().item()})
     B = pd.DataFrame(brows)
     B.to_csv(os.path.join(save_dir, "partB.csv"), index=False)
 
@@ -323,12 +370,12 @@ def main() -> None:
     px.line(long, x="k", y="match", color="pool", line_dash="term", facet_col="head", markers=True, log_x=True,
             title="Part A: category-term top-10 match of the k-item average of head outputs").write_html(
         os.path.join(save_dir, "partA_curves.html"))
-    show = summ[summ["head"].isin(["L9H4", "L7H5", "L12H27"]) & ~summ["pool"].str.startswith("antonym")]
+    show = summ[summ["head"].isin([CC] + ([SND] if SND else []) + CC_ALL[1:2]) & ~summ["pool"].str.startswith("antonym")]
     print("\n=== Part A (country-capital pools): top-10 match / median-ish rank")
     print(show.pivot_table(index=["pool", "head"], columns="k", values=["city_match", "animal_match"]).round(2).to_string())
     print(show[show.pool.str.startswith("city")].pivot_table(index=["pool", "head"], columns="k", values="own_country_rank").round(0).to_string())
     print("\n=== Part A (antonym pools): antonym-term match")
-    sa = summ[summ.pool.str.startswith("antonym") & summ["head"].isin(["L8H31", "L9H4"])]
+    sa = summ[summ.pool.str.startswith("antonym") & summ["head"].isin([ANT, CC])]
     print(sa.pivot_table(index=["pool", "head"], columns="k", values=["antonym_match", "antonym_score"]).round(2).to_string())
     print("\n=== real vs synthetic"); print(pd.DataFrame(rv).round(2).to_string())
     print("\n=== Part B"); print(B.round(2).to_string())

@@ -56,6 +56,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--input_len", type=int, default=1)
     ap.add_argument("--random_demos", action="store_true")
+    ap.add_argument("--n_shot", type=int, default=5, help="shots per prompt")
+    ap.add_argument("--lth_list", default="union", choices=["union", "per_shot"],
+                    help="receivers from the union list, or from the --n_shot list (<n>_shot_<task>_heads...json)")
     ap.add_argument("--batch", type=int, default=50)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--save_root", default="output", help="where LTH lists / head labels are read from")
@@ -69,16 +72,19 @@ def main() -> None:
     d_head = cfg.hidden_size // n_heads
     group = n_heads // cfg.num_key_value_heads
     layers = model.model.layers
-    lth = task_heads(args.save_root, args.model_name, args.d_name)
+    lth = task_heads(args.save_root, args.model_name, args.d_name,
+                     n_shot=args.n_shot if args.lth_list == "per_shot" else None)
     receivers = ([tuple(int(x) for x in h.split(",")) for h in args.receivers] if args.receivers
                  else [h for h in lth if h[0] >= 2])
     labels = head_labels(args.save_root, args.model_name, args.d_name)
     labelled = set(labels[labels.label != "other"].lh)
     ids = task_terms(tok, args.d_name)
-    save_dir = os.path.join(model_dir(args.out_root or args.save_root, args.model_name), args.d_name, "path_ablation")
+    shot_tag = "" if args.n_shot == 5 and args.lth_list == "union" else f"_{args.n_shot}shot"
+    save_dir = os.path.join(model_dir(args.out_root or args.save_root, args.model_name), args.d_name, "path_ablation" + shot_tag)
     os.makedirs(save_dir, exist_ok=True)
 
-    pm = PromptMaker(tok, args.d_name, args.n_prompts, args.seed, input_len=args.input_len, random_demos=args.random_demos)
+    pm = PromptMaker(tok, args.d_name, args.n_prompts, args.seed, n_shot=args.n_shot, input_len=args.input_len,
+                     random_demos=args.random_demos)
     prompts = {c: pm.make(c) for c in args.conditions}
     clean_X = torch.tensor([p["input_ids"] for p in pm.make("clean")[0]])
 
@@ -207,7 +213,8 @@ def main() -> None:
     summ.columns = [f"{a}_{b}" for a, b in summ.columns]
     summ.to_csv(os.path.join(save_dir, "summary.csv"))
     json.dump({"sender_sets": info, "receivers": [f"L{l}H{h}" for l, h in receivers], "conditions": args.conditions,
-               "n_prompts": len(pm.q_idx), "n_controls": args.n_controls},
+               "n_prompts": len(pm.q_idx), "n_controls": args.n_controls, "n_shot": args.n_shot,
+               "lth_list": args.lth_list, "sender_labels": "sender_classification/all_heads.csv (5-shot labels)"},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 250)
     show = summ[[f"{m}_mean" for m in ["match_target", "score_target", "attn_output", "correct"]]

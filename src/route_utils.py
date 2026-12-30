@@ -34,9 +34,10 @@ def model_dir(save_root: str, model_name: str) -> str:
     return os.path.join(save_root, model_name.split("/")[-1])
 
 
-def task_heads(save_root: str, model_name: str, task: str, threshold=0.1, k=10) -> list[Head]:
-    path = os.path.join(model_dir(save_root, model_name), task, "Heads", "MAPS_nnsight",
-                        f"shared_{task}_heads_p{threshold}_k{k}.json")
+def task_heads(save_root: str, model_name: str, task: str, threshold=0.1, k=10, n_shot: int | None = None) -> list[Head]:
+    """The task's LTH list: the union over shot counts (n_shot None), or the list for one shot count."""
+    name = f"shared_{task}_heads_p{threshold}_k{k}.json" if n_shot is None else f"{n_shot}_shot_{task}_heads_p{threshold}_k{k}.json"
+    path = os.path.join(model_dir(save_root, model_name), task, "Heads", "MAPS_nnsight", name)
     with open(path) as f:
         return [tuple(h) for h in json.load(f)]
 
@@ -46,6 +47,36 @@ def head_labels(save_root: str, model_name: str, task: str) -> pd.DataFrame:
     df = pd.read_csv(os.path.join(model_dir(save_root, model_name), task, "sender_classification", "all_heads.csv"))
     df["lh"] = [(int(r.layer), int(r.head.split("H")[1])) for r in df.itertuples()]
     return df
+
+
+def lth_kinds(save_root: str, model_name: str, n_shot: int = 5, lth_list: str = "union") -> pd.DataFrame:
+    """LTH classification (classify_lth.py) for one shot count: task, head, kind, clean naming rate, lh tuple.
+    Raises FileNotFoundError with the command to run if that classification does not exist yet."""
+    tag = "" if lth_list == "union" and n_shot == 5 else f"_{n_shot}shot_{lth_list}"
+    path = os.path.join(model_dir(save_root, model_name), "across_tasks", "lth_classification" + tag, "rates.csv")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} missing; run: python src/classify_lth.py --n_shot {n_shot} --lth_list {lth_list}")
+    df = pd.read_csv(path)
+    df["lh"] = [(int(h[1:].split("H")[0]), int(h.split("H")[1])) for h in df["head"]]
+    return df
+
+
+def heads_of_kind(save_root: str, model_name: str, task: str, kind: str, n_shot: int = 5,
+                  lth_list: str = "union") -> list[Head]:
+    """The task's LTH of one kind (pair, words_Y, default, ...), strongest clean naming rate first."""
+    df = lth_kinds(save_root, model_name, n_shot, lth_list)
+    df = df[(df.task == task) & (df.kind == kind)].sort_values("clean", ascending=False)
+    return list(df["lh"])
+
+
+def parse_heads(specs: list[str]) -> list[Head]:
+    """["8,31", "L9H20"] -> [(8, 31), (9, 20)]"""
+    out = []
+    for s in specs:
+        s = s.strip()
+        out.append((int(s[1:].split("H")[0]), int(s.split("H")[1])) if s.upper().startswith("L")
+                   else tuple(int(x) for x in s.split(",")))
+    return out
 
 
 def term_ids(tok, terms: list[str]) -> torch.Tensor:
