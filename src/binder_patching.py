@@ -37,7 +37,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lth_corruption import load_items  # noqa: E402
-from route_utils import heads_of_kind, parse_heads  # noqa: E402
+from route_utils import heads_of_kind, labels_path, parse_heads  # noqa: E402
 from shared_utils.prompt_utils import build_chunk_labeled_prompts  # noqa: E402
 
 torch.set_grad_enabled(False)
@@ -88,7 +88,7 @@ def main() -> None:
     if (RL, RH) not in lth:   # e.g. another task's relation head read on this task's prompts
         print(f"note: {rname} is not an LTH of {args.d_name}; reading it as well")
         lth = lth + [(RL, RH)]
-    labels = pd.read_csv(os.path.join(mdir, args.d_name, "sender_classification", "all_heads.csv"))
+    labels = pd.read_csv(labels_path(args.save_root, args.model_name, args.d_name, args.n_shot))
     top = labels[(labels.label == "content_pair_binding") & (labels.layer < RL)].nlargest(args.n_binders, "pair_binding")
     BINDERS = {"binders": [(int(r.layer), int(r.head.split("H")[1])) for r in top.itertuples()]}
     # all pair-binding heads (content or symbolic) below the relation LTH's layer
@@ -228,7 +228,8 @@ def main() -> None:
     summ = df.groupby(["direction", "intervention"], sort=False)[metrics + ["match_all_lth"]].mean()
     summ.to_csv(os.path.join(save_dir, "summary.csv"))
     json.dump({"relation_head": rname, "binders": {k: [f"L{l}H{h}" for l, h in v] for k, v in BINDERS.items()}, "lth": [f"L{l}H{h}" for l, h in lth],
-               "n_prompts": len(q_idx), "n_shot": args.n_shot, "lth_list": args.lth_list},
+               "n_prompts": len(q_idx), "n_shot": args.n_shot, "lth_list": args.lth_list,
+               "sender_labels": labels_path(args.save_root, args.model_name, args.d_name, args.n_shot)},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 200)
     print(summ.round(3).to_string())

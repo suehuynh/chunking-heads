@@ -26,8 +26,13 @@ Labels (a score counts as high at or above the --percentile of all heads):
 This is a screen: in the "A: B;" format, binding cannot be told apart from attending a fixed
 distance back; causal ablation is the test of whether a head matters.
 
+Shot count: --n_shot 5 (default) reads the union LTH list and EP_top<k>_sender_frequency.csv and writes
+<task>/sender_classification/; any other --n_shot N reads the N-shot LTH list and the _<N>shot frequency CSV and
+writes <task>/sender_classification_<N>shot/, so route tests at N shots use sender labels from N-shot prompts.
+
 Usage:
     python src/classify_senders.py --d_name country-capital
+    python src/classify_senders.py --d_name country-capital --n_shot 10
     python src/classify_senders.py --d_name antonym --heads 7,28 6,14 5,6
 """
 import argparse
@@ -136,13 +141,18 @@ def main() -> None:
     args = parser.parse_args()
 
     model_dir = os.path.join(args.save_root, args.model_name.split("/")[-1])
+    shot = "" if args.n_shot == 5 else f"_{args.n_shot}shot"
+    freq_csv = os.path.join(model_dir, "across_tasks", "Behavior", f"EP_top{args.top_k}_sender_frequency{shot}.csv")
     if args.heads:
         candidates = [tuple(int(x) for x in h.split(",")) for h in args.heads]
+    elif os.path.exists(freq_csv):
+        candidates = candidate_heads(freq_csv, args.d_name, args.top_n)
     else:
-        candidates = candidate_heads(os.path.join(model_dir, "across_tasks", "Behavior",
-                                                  f"EP_top{args.top_k}_sender_frequency.csv"), args.d_name, args.top_n)
-    with open(os.path.join(model_dir, args.d_name, "Heads", "MAPS_nnsight",
-                           f"shared_{args.d_name}_heads_p{args.threshold}_k{args.k}.json")) as f:
+        candidates = []
+        print(f"note: {freq_csv} missing; scoring all heads without a candidate list")
+    lth_file = (f"shared_{args.d_name}_heads_p{args.threshold}_k{args.k}.json" if args.n_shot == 5
+                else f"{args.n_shot}_shot_{args.d_name}_heads_p{args.threshold}_k{args.k}.json")
+    with open(os.path.join(model_dir, args.d_name, "Heads", "MAPS_nnsight", lth_file)) as f:
         lth = {tuple(h) for h in json.load(f)}
     print("candidates:", [f"L{l}H{h}" for l, h in candidates])
 
@@ -203,7 +213,7 @@ def main() -> None:
         return "+".join(tags) or "other"
     df["label"] = df.apply(label, axis=1)
 
-    save_dir = os.path.join(model_dir, args.d_name, "sender_classification")
+    save_dir = os.path.join(model_dir, args.d_name, "sender_classification" + shot)
     os.makedirs(os.path.join(save_dir, "attention"), exist_ok=True)
     df.to_csv(os.path.join(save_dir, "all_heads.csv"), index=False)
     cand = df[df["is_candidate"]].set_index("head").loc[[f"L{l}H{h}" for l, h in candidates]].reset_index()
@@ -218,7 +228,8 @@ def main() -> None:
     print("label counts among all heads:  ", df["label"].value_counts().to_dict())
 
     cand_plot = cand.assign(lth=np.where(cand["is_lth"], "(LTH)", ""))
-    plot_score_table(cand_plot, "head", ["induction", "induction_ratio", "pair_binding", "pair_binding_ratio",
+    if len(cand_plot):
+      plot_score_table(cand_plot, "head", ["induction", "induction_ratio", "pair_binding", "pair_binding_ratio",
                                          "pair_binding_shuffled_ratio", "pair_binding_control", "binding", "binding_ratio", "prev_token"],
                      title=f"{args.d_name}: top senders' attention signatures", text_cols=["label", "lth"],
                      ).write_html(os.path.join(save_dir, "candidates_scores.html"))

@@ -16,10 +16,13 @@
 #   binder         binder patching (src/binder_patching.py): pair-binding heads' output at the output slots
 #   relay          relay mediation (src/relay_mediation.py): induction heads carrying the relation onward
 #   slot_avg       slot averaging (src/slot_averaging.py): head output = average of output-slot values
+#   labels         prerequisite, not a test: sender labels on N-shot prompts for every task (src/classify_senders.py)
+#                  -- run it (and let it finish) before path_ablation, binder and relay
 #
-# One experiment per job, so they run in parallel on separate GPUs:
-#   for e in transplant path_ablation binder relay slot_avg; do N_SHOT=10 sbatch -J rt10_$e oscar/route_tests.sbatch $e; done
-#   N_SHOT=20 sbatch -J rt20_binder oscar/route_tests.sbatch binder
+# One experiment per job, so they run in parallel:
+#   for e in transplant path_ablation; do N_SHOT=10 sbatch -J rt10_$e oscar/route_tests.sbatch $e; done
+#   for e in binder relay slot_avg; do N_SHOT=10 sbatch -p batch --gres=none -c 16 --mem=32G -J rt10_$e oscar/route_tests.sbatch $e; done
+#   (binder, relay and slot_avg run on CPU: send them to the batch partition without a GPU, as above)
 #
 # Environment:
 #   N_SHOT          shots per prompt; the N-shot LTH lists must exist (run_pipeline.sbatch with N_SHOT, steps 1-3)
@@ -31,8 +34,9 @@
 #   - the N-shot LTH classification, classify_lth.py; built here first if missing
 #       binder/relay: every pair-dependent LTH of a task (kind "pair") is a relation head
 #       slot_avg:     country-capital output-word LTH and antonym's strongest pair-dependent LTH
-#   - the 5-shot sender labels, classify_senders.py (path_ablation sender groups, binder/relay binders and relays);
-#     tasks without output/<model>/<task>/sender_classification/all_heads.csv are skipped
+#   - the N-shot sender labels, classify_senders.py --n_shot N (path_ablation sender groups, binder/relay binders
+#     and relays), in output/<model>/<task>/sender_classification_<N>shot/ (5 shots: sender_classification/).
+#     Build them first with the "labels" step; tasks without them are skipped
 # Task-specific settings (not heads): park-country has 5-token inputs (--input_len 5 --random_demos);
 # category tasks (country-capital, park-country) also get the animal-output target, where output slots and
 # inputs decode to different words. Binder/relay prompts need 1-token inputs, so park-country is skipped there.
@@ -42,7 +46,7 @@
 
 set -euo pipefail
 mkdir -p logs
-EXP="${1:?usage: N_SHOT=10 sbatch oscar/route_tests.sbatch transplant|path_ablation|binder|relay|slot_avg}"
+EXP="${1:?usage: N_SHOT=10 sbatch oscar/route_tests.sbatch labels|transplant|path_ablation|binder|relay|slot_avg}"
 N_SHOT="${N_SHOT:?set N_SHOT, e.g. N_SHOT=10}"
 TASKS="${TASKS:-country-capital park-country present-past antonym synonym next_item prev_item capitalize}"
 EXTRA_RELATION="${EXTRA_RELATION:-}"
@@ -59,7 +63,8 @@ SHOT=(--n_shot "$N_SHOT" --lth_list per_shot)
 run() { echo "=== $* | $(date +%T)"; python "$@"; }
 task_opts() { [[ "$1" == park-country ]] && echo "--input_len 5 --random_demos" || true; }
 has_list() { [[ -f "$MDIR/$1/Heads/MAPS_nnsight/${N_SHOT}_shot_$1_heads_p0.1_k10.json" ]]; }
-has_labels() { [[ -f "$MDIR/$1/sender_classification/all_heads.csv" ]]; }
+LABEL_DIR="sender_classification"; [[ "$N_SHOT" != 5 ]] && LABEL_DIR="sender_classification_${N_SHOT}shot"
+has_labels() { [[ -f "$MDIR/$1/$LABEL_DIR/all_heads.csv" ]]; }
 is_category() { [[ " $CATEGORY_TASKS " == *" $1 "* ]]; }
 pair_heads() {   # pair-dependent LTH of a task, as "L,H" words, strongest first
     python -c "import sys; sys.path.insert(0, 'src'); from route_utils import heads_of_kind
@@ -86,6 +91,12 @@ relation_runs() {   # $1 = script; runs it for every (task, relation head)
 
 echo "=== route tests: $EXP | N_SHOT=$N_SHOT | tasks: $TASKS"
 case "$EXP" in
+labels)
+    for t in $TASKS; do
+        has_list "$t" || { echo "--- skip $t (no $N_SHOT-shot list)"; continue; }
+        run src/classify_senders.py --d_name "$t" --n_shot "$N_SHOT" $(task_opts "$t")
+    done
+    ;;
 transplant)
     for t in $TASKS; do
         has_list "$t" || { echo "--- skip $t (no $N_SHOT-shot list)"; continue; }

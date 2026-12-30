@@ -10,7 +10,7 @@ is ablated, everything else untouched:
     V path:  values from x - delta at every position
 (paths: Q, K, V, QK, QKV) and written back, so later layers see it too. Also run, for comparison:
     global   the usual mean-ablation of S everywhere (direct + indirect effects, as in lth_corruption --ablate)
-Sender sets come from sender_classification labels: symbolic_induction, abstraction_like, pair_binding
+Sender sets come from sender_classification[_<n>shot] labels (computed on --n_shot prompts): symbolic_induction, abstraction_like, pair_binding
 (layer < L, receiver excluded), plus --n_controls random unlabelled non-LTH sets with the same per-layer counts.
 
 Readouts: the receiver's decoded output (task / animal term match and score), its attention to each prompt
@@ -33,7 +33,7 @@ import pandas as pd
 import torch
 from transformers.models.llama.modeling_llama import rotate_half
 
-from route_utils import (PromptMaker, control_heads, decode_head, head_labels, load_model, model_dir, pick_device,
+from route_utils import (PromptMaker, control_heads, decode_head, head_labels, labels_path, load_model, model_dir, pick_device,
                          positions, task_heads, task_terms)
 
 torch.set_grad_enabled(False)
@@ -76,7 +76,7 @@ def main() -> None:
                      n_shot=args.n_shot if args.lth_list == "per_shot" else None)
     receivers = ([tuple(int(x) for x in h.split(",")) for h in args.receivers] if args.receivers
                  else [h for h in lth if h[0] >= 2])
-    labels = head_labels(args.save_root, args.model_name, args.d_name)
+    labels = head_labels(args.save_root, args.model_name, args.d_name, args.n_shot)
     labelled = set(labels[labels.label != "other"].lh)
     ids = task_terms(tok, args.d_name)
     shot_tag = "" if args.n_shot == 5 and args.lth_list == "union" else f"_{args.n_shot}shot"
@@ -214,7 +214,7 @@ def main() -> None:
     summ.to_csv(os.path.join(save_dir, "summary.csv"))
     json.dump({"sender_sets": info, "receivers": [f"L{l}H{h}" for l, h in receivers], "conditions": args.conditions,
                "n_prompts": len(pm.q_idx), "n_controls": args.n_controls, "n_shot": args.n_shot,
-               "lth_list": args.lth_list, "sender_labels": "sender_classification/all_heads.csv (5-shot labels)"},
+               "lth_list": args.lth_list, "sender_labels": labels_path(args.save_root, args.model_name, args.d_name, args.n_shot)},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 250)
     show = summ[[f"{m}_mean" for m in ["match_target", "score_target", "attn_output", "correct"]]

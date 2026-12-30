@@ -40,7 +40,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lth_corruption import load_items  # noqa: E402
-from route_utils import heads_of_kind, parse_heads  # noqa: E402
+from route_utils import heads_of_kind, labels_path, parse_heads  # noqa: E402
 from shared_utils.prompt_utils import build_chunk_labeled_prompts  # noqa: E402
 
 torch.set_grad_enabled(False)
@@ -100,7 +100,7 @@ def main() -> None:
         mdir, args.d_name, "Heads", "MAPS_nnsight",
         f"shared_{args.d_name}_heads_p0.1_k10.json" if args.lth_list == "union"
         else f"{args.n_shot}_shot_{args.d_name}_heads_p0.1_k10.json")))]
-    labels = pd.read_csv(os.path.join(mdir, args.d_name, "sender_classification", "all_heads.csv"))
+    labels = pd.read_csv(labels_path(args.save_root, args.model_name, args.d_name, args.n_shot))
     binders = [lh(h) for h in labels[labels.label.str.contains("pair_binding") & (labels.layer < RL)]["head"]]
     if args.relay_heads:
         relay = [tuple(int(x) for x in h.split(",")) for h in args.relay_heads]
@@ -230,7 +230,8 @@ def main() -> None:
     json.dump({"relation_head": f"L{RL}H{RH}", "binders": [f"L{l}H{h}" for l, h in binders],
                "relay": [f"L{l}H{h}" for l, h in relay], "relay_layers": relay_layers,
                "also_read": extra, "controls": [[f"L{l}H{h}" for l, h in s] for s in ctrl_relay],
-               "n_prompts": len(q_idx), "n_shot": args.n_shot, "lth_list": args.lth_list},
+               "n_prompts": len(q_idx), "n_shot": args.n_shot, "lth_list": args.lth_list,
+               "sender_labels": labels_path(args.save_root, args.model_name, args.d_name, args.n_shot)},
               open(os.path.join(save_dir, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 220)
     print(summ[["match_mean", "match_min", "match_max", "score_mean", "attn_y_mean", *[f"{k}_mean" for k in extra], "correct_mean"]].round(3).to_string())

@@ -42,9 +42,18 @@ def task_heads(save_root: str, model_name: str, task: str, threshold=0.1, k=10, 
         return [tuple(h) for h in json.load(f)]
 
 
-def head_labels(save_root: str, model_name: str, task: str) -> pd.DataFrame:
-    """sender_classification/all_heads.csv with a (layer, head) tuple column `lh`."""
-    df = pd.read_csv(os.path.join(model_dir(save_root, model_name), task, "sender_classification", "all_heads.csv"))
+def labels_path(save_root: str, model_name: str, task: str, n_shot: int = 5) -> str:
+    """sender labels (classify_senders.py) computed on n_shot prompts: sender_classification[_<n>shot]/all_heads.csv"""
+    sub = "sender_classification" + ("" if n_shot == 5 else f"_{n_shot}shot")
+    path = os.path.join(model_dir(save_root, model_name), task, sub, "all_heads.csv")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} missing; run: python src/classify_senders.py --d_name {task} --n_shot {n_shot}")
+    return path
+
+
+def head_labels(save_root: str, model_name: str, task: str, n_shot: int = 5) -> pd.DataFrame:
+    """sender labels for n_shot prompts with a (layer, head) tuple column `lh`."""
+    df = pd.read_csv(labels_path(save_root, model_name, task, n_shot))
     df["lh"] = [(int(r.layer), int(r.head.split("H")[1])) for r in df.itertuples()]
     return df
 
