@@ -15,8 +15,14 @@ Each group has --n_control matched controls: random heads in the same layers, no
 shared sender. Mean-ablation: each head's z (its slice of the o_proj input) replaced at every position by its mean
 over the clean few-shot prompts of that task.
 
+With --sets_from (a route_lesion run_info.json), the groups are instead the task's own LTH ("readout") and the
+cross-task lesion sets (--lesion_sets), and the controls avoid every set (double-dissociation run,
+notes/report_dd_predictions.md).
+
 Usage:
     python src/report_ablation.py --n_shot 10 --lth_list per_shot
+    python src/report_ablation.py --sets_from output/<model>/across_tasks/route_lesion/run_info.json --tasks antonym \
+        --n_prompts 100 --n_control 5 --tag dd_antonym
 Outputs: output/<model>/across_tasks/report_ablation[_tag]/{per_prompt.csv, summary.csv, effects.csv, run_info.json}
 """
 import argparse
@@ -101,6 +107,10 @@ def main() -> None:
     ap.add_argument("--phrasings", nargs="+", default=["task", "common"])
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--sets_from", default=None,
+                    help="route_lesion run_info.json: lesions = the task's own LTH ('readout') plus --lesion_sets from it")
+    ap.add_argument("--lesion_sets", nargs="+", default=["S-send", "R-send"])
+    ap.add_argument("--predictions", default="notes/report_ablation_predictions.md")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--save_root", default="output")
     args = ap.parse_args()
@@ -108,6 +118,7 @@ def main() -> None:
     base = os.path.join(model_dir(args.save_root, args.model_name), "across_tasks")
     kinds = lth_kinds(args.save_root, args.model_name, args.n_shot, args.lth_list)
     shared = shared_senders(base, args.n_shot)
+    lesion_sets = json.load(open(args.sets_from))["sets"] if args.sets_from else None
     tok, model = load_model(args.model_name, pick_device(args.device))
     labels, build, score, _ = make_reporter(tok, model)
     d_head, n_heads = model.config.head_dim, model.config.num_attention_heads
@@ -127,10 +138,15 @@ def main() -> None:
             demo_texts.append("".join(f" {it['input']}: {it['output']};" for it in items[:pm.n_shot]))
         k = kinds[kinds.task == task]
         lth = {tuple(int(x) for x in h[1:].split("H")) for h in k["head"]}
-        groups = {g: [tuple(int(x) for x in h[1:].split("H")) for h in k[k.kind == g]["head"]] for g in ("pair", "words_Y")}
-        groups["shared"] = shared
-        groups = {g: hs for g, hs in groups.items() if hs}
         excl = {tuple(int(x) for x in h[1:].split("H")) for h in kinds["head"]} | set(shared)   # any task's LTH
+        if lesion_sets is None:
+            groups = {g: [tuple(int(x) for x in h[1:].split("H")) for h in k[k.kind == g]["head"]] for g in ("pair", "words_Y")}
+            groups["shared"] = shared
+        else:   # double-dissociation run: the task's readout heads + the cross-task lesion sets, fixed by route_lesion
+            groups = {"readout": sorted(lth)}
+            groups.update({n: [tuple(int(x) for x in h[1:].split("H")) for h in lesion_sets[n]] for n in args.lesion_sets})
+            excl |= {tuple(int(x) for x in h[1:].split("H")) for hs in lesion_sets.values() for h in hs}
+        groups = {g: hs for g, hs in groups.items() if hs}
         conds = [("none", "none", [])]
         for g, hs in groups.items():
             conds.append((g, "test", hs))
@@ -189,7 +205,9 @@ def main() -> None:
                 test = gg[gg.kind == "test"][m].iloc[0] - base_row[m]
                 ctrl = gg[gg.kind != "test"][m] - base_row[m]
                 eff.append({"task": task, "format": fmt, "group": grp, "measure": m, "baseline": base_row[m],
-                            "test_effect": test, "control_min": ctrl.min(), "control_max": ctrl.max(),
+                            "test_effect": test, "control_mean": ctrl.mean(), "effect": test - ctrl.mean(),
+                            "rel_effect": (test - ctrl.mean()) / base_row[m] if base_row[m] else float("nan"),
+                            "control_min": ctrl.min(), "control_max": ctrl.max(),
                             "outside_controls": bool(test < ctrl.min() or test > ctrl.max())})
     eff = pd.DataFrame(eff)
     eff.to_csv(os.path.join(save, "effects.csv"), index=False)
@@ -197,7 +215,7 @@ def main() -> None:
                "n_control": args.n_control, "n_null": args.n_null, "formats": args.formats, "phrasings": args.phrasings,
                "seed": args.seed, "groups": info, "shared_senders_from": f"Behavior/EP_top15_sender_frequency_{args.n_shot}shot.csv",
                "ablation": "mean z over the clean few-shot prompts, at every position; s0 under the same ablation",
-               "predictions": "notes/report_ablation_predictions.md"},
+               "sets_from": args.sets_from, "predictions": args.predictions},
               open(os.path.join(save, "run_info.json"), "w"), indent=2)
     pd.set_option("display.width", 240)
     print("\n" + eff[eff.format == "chat"].round(3).to_string(index=False))
